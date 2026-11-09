@@ -1,8 +1,8 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
 
 const runId = Date.now();
 const userEmail = `wallet.${runId}@example.com`;
@@ -17,9 +17,7 @@ async function cleanup() {
     await mysql.query("DELETE FROM wallets WHERE user_id IN (?)", [userIds]);
     await mysql.query("DELETE FROM users WHERE id IN (?)", [userIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({ username: userEmail });
+  await audit.deleteLogs({ username: userEmail });
 }
 
 async function registerUser() {
@@ -57,15 +55,10 @@ async function findTransactionsByUserId(userId) {
 }
 
 async function findWalletLogs() {
-  const db = await mongodb.getMongoDb();
-  return db
-    .collection("logs")
-    .find({
+  return audit.findLogs({
       username: userEmail,
       table: { $in: ["payments", "wallets", "wallet_transactions"] },
-    })
-    .sort({ timestamp: 1 })
-    .toArray();
+    }, { timestamp: 1 });
 }
 
 describe("wallet and mock payments routes", () => {
@@ -80,7 +73,6 @@ describe("wallet and mock payments routes", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("gets authenticated wallet balance in cents", async () => {
@@ -193,7 +185,7 @@ describe("wallet and mock payments routes", () => {
     );
   });
 
-  test("records MongoDB logs for mock payment and wallet credit", async () => {
+  test("records MySQL audit logs for mock payment and wallet credit", async () => {
     const logs = await findWalletLogs();
 
     expect(logs.some((log) => log.event_type === "CREATE" && log.table === "payments")).toBe(true);

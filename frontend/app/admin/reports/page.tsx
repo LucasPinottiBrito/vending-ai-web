@@ -1,4 +1,4 @@
-import { ReportsAdmin } from "@/components/admin/ReportsAdmin";
+import { ReportsAdmin } from "@/features/admin/ReportsAdmin";
 
 export default function AdminReportsPage() {
   return <ReportsAdmin />;

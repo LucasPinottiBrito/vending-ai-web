@@ -1,0 +1,35 @@
+{
+  "colors": [
+    {
+      "label": "Título / fundo",
+      "foreground": "rgb(32, 45, 38)",
+      "background": "rgb(247, 249, 246)",
+      "ratio": 13.54
+    },
+    {
+      "label": "Texto secundário / fundo",
+      "foreground": "rgb(84, 100, 92)",
+      "background": "rgb(247, 249, 246)",
+      "ratio": 5.91
+    },
+    {
+      "label": "Ação principal",
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(20, 98, 71)",
+      "ratio": 7.32
+    },
+    {
+      "label": "Estado offline",
+      "foreground": "rgb(134, 81, 12)",
+      "background": "rgb(255, 244, 220)",
+      "ratio": 6.02
+    }
+  ],
+  "skipLink": {
+    "text": "Pular para o conteúdo",
+    "href": "#conteudo",
+    "outline": "3px",
+    "target": "conteudo"
+  },
+  "scope": "Verificação focada; não é uma auditoria WCAG completa."
+}

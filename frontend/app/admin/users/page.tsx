@@ -1,4 +1,4 @@
-import { UsersAdmin } from "@/components/admin/UsersAdmin";
+import { UsersAdmin } from "@/features/auth/admin/UsersAdmin";
 
 export default function AdminUsersPage() {
   return <UsersAdmin />;

@@ -1,0 +1,33 @@
+{
+  "results": [
+    {
+      "area": "catalogo",
+      "width": 1440,
+      "font": "\"Times New Roman\"",
+      "headingFont": "\"Times New Roman\"",
+      "overflow": false
+    },
+    {
+      "area": "catalogo",
+      "width": 360,
+      "font": "\"Times New Roman\"",
+      "headingFont": "\"Times New Roman\"",
+      "overflow": false
+    },
+    {
+      "area": "admin",
+      "width": 1440,
+      "font": "\"Times New Roman\"",
+      "headingFont": "\"Times New Roman\"",
+      "overflow": false
+    },
+    {
+      "area": "admin",
+      "width": 360,
+      "font": "\"Times New Roman\"",
+      "headingFont": "\"Times New Roman\"",
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

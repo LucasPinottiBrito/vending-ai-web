@@ -1,8 +1,8 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
 
 const runId = Date.now();
 const primaryEmail = `auth.${runId}@example.com`;
@@ -17,9 +17,7 @@ async function cleanupEmail(email) {
     await pool.query("DELETE FROM wallets WHERE user_id IN (?)", [userIds]);
     await pool.query("DELETE FROM users WHERE id IN (?)", [userIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { username: email },
       { "details.email_attempted": email },
@@ -43,17 +41,12 @@ async function findWalletByUserId(userId) {
 }
 
 async function findLogsByEmail(email) {
-  const db = await mongodb.getMongoDb();
-  return db
-    .collection("logs")
-    .find({
+  return audit.findLogs({
       $or: [
         { username: email },
         { "details.email_attempted": email },
       ],
-    })
-    .sort({ timestamp: 1 })
-    .toArray();
+    }, { timestamp: 1 });
 }
 
 describe("auth routes", () => {
@@ -66,7 +59,6 @@ describe("auth routes", () => {
     await cleanupEmail(primaryEmail);
     await cleanupEmail(duplicateEmail);
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("registers user without returning password_hash and creates wallet", async () => {

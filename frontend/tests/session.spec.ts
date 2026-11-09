@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { readFile } from "node:fs/promises";
 
 async function login(page: Page, admin = false) {
   await page.goto("/login");
@@ -19,7 +20,7 @@ test("stored customer session survives hydration and full page navigation", asyn
   await page.goto("/account/purchases");
   await expect(page.getByText("Meus Pedidos", { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
-  await page.screenshot({ path: "../docs/etapa1/conta-validada.png", fullPage: true });
+  await page.screenshot({ path: process.env.E2E_SCREENSHOT_PATH || "../../.local/session-validation.png", fullPage: true });
 });
 
 test("logout and storage clearing synchronize across tabs", async ({ page, context }) => {
@@ -79,4 +80,20 @@ test("admin filters and typed forms stay responsive without writing records", as
   await dialog.getByRole("button", { name: "Criar Produto", exact: true }).click();
   await expect(dialog.getByText("Informe o SKU.", { exact: true })).toBeVisible();
   await expect(dialog.getByText("Informe o nome.", { exact: true })).toBeVisible();
+});
+
+test("audit screen and XML export work after the storage migration", async ({ page }) => {
+  await login(page, true);
+  await page.goto("/admin/logs");
+  await expect(page.getByRole("heading", { name: "Registro de atividades", exact: true })).toBeVisible();
+  await expect(page.getByRole("row").nth(1)).toBeVisible();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Exportar XML", exact: true }).click();
+  const exported = await download;
+  // The component has an XML fallback when CORS hides Content-Disposition.
+  expect(exported.suggestedFilename()).toMatch(/^(logs|activities)-export\.xml$/);
+  const xml = await readFile((await exported.path())!, "utf8");
+  expect(xml).toContain("logs_export");
+  expect(xml).toMatch(/<total>[1-9]\d*<\/total>/);
+  await page.screenshot({ path: process.env.E2E_AUDIT_SCREENSHOT_PATH || "../../.local/auditoria-mysql.png", fullPage: false });
 });

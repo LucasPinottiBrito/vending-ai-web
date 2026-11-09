@@ -1,11 +1,12 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
-const MqttService = require("../src/services/MqttService");
-const MachineEventService = require("../src/services/MachineEventService");
-const DispenseCommandService = require("../src/services/DispenseCommandService");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
+const MqttService = require("../src/modules/machines/MqttService");
+const MachineEventService = require("../src/modules/machines/MachineEventService");
+const DispenseCommandService = require("../src/modules/orders/DispenseCommandService");
+const LogService = require("../src/modules/audit/LogService");
 
 const runId = Date.now();
 const adminEmail = "admin@example.com";
@@ -75,9 +76,7 @@ async function cleanup() {
   if (productIds.length > 0) {
     await mysql.query("DELETE FROM products WHERE id IN (?)", [productIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { username: userEmail },
       { "after.slug": { $regex: `^${slugPrefix}` } },
@@ -256,6 +255,7 @@ describe("MQTT publish behavior", () => {
       }),
     };
     const logService = {
+      recordCrud: LogService.prototype.recordCrud,
       create: jest.fn().mockResolvedValue(null),
     };
     const service = new DispenseCommandService(commandDAO, mqttService, logService);
@@ -316,6 +316,7 @@ describe("MQTT publish behavior", () => {
         }),
       };
       const logService = {
+        recordCrud: LogService.prototype.recordCrud,
         create: jest.fn().mockResolvedValue(null),
       };
       const service = new DispenseCommandService(commandDAO, mqttService, logService);
@@ -395,7 +396,7 @@ describe("MQTT publish behavior", () => {
     expect(Buffer.byteLength(JSON.stringify(fakeClient.calls[0].payload), "utf8")).toBeLessThan(1024);
   });
 
-  test("publishes valid physical machine payload for motor 2 and sensor 2", async () => {
+  test("publishes valid physical machine payload for motor 9 and shared barrier", async () => {
     const fakeClient = createFakeMqttClient();
     const mqttService = new MqttService(fakeClient);
 
@@ -406,8 +407,8 @@ describe("MQTT publish behavior", () => {
       product_id: 11,
       slot_id: 4,
       slot_code: "B1",
-      motor_id: 2,
-      sensor_column_id: 2,
+      motor_id: 9,
+      sensor_column_id: 1,
       attempts_allowed: 2,
       payload_json: {
         quantity: 1,
@@ -426,8 +427,8 @@ describe("MQTT publish behavior", () => {
       product_id: 11,
       slot_id: 4,
       slot_code: "B1",
-      motor_id: 2,
-      sensor_column_id: 2,
+      motor_id: 9,
+      sensor_column_id: 1,
       quantity: 1,
       attempts_allowed: 2,
       timeout_ms_per_attempt: 10000,
@@ -475,7 +476,6 @@ describe("MQTT integration and machine events", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("processes HEARTBEAT and updates machine last_seen_at", async () => {
@@ -552,6 +552,16 @@ describe("MQTT integration and machine events", () => {
       sale_id: fixture.checkout.sale.id,
       payload: { test_run_id: runId, sensor_column_id: fixture.slot.sensor_column_id },
     });
+
+    for (const event_type of ["SENSOR_TRIGGERED", "DISPENSE_SUCCESS", "MOTOR_ERROR"]) {
+      await eventService.processEvent({
+        event_type, machine_id: fixture.machine.id, command_id: fixture.checkout.dispense_command.id,
+        sale_id: fixture.checkout.sale.id, reason: "FEEDBACK_TIMEOUT",
+      });
+    }
+    const events = await getMachineEvents(fixture.machine.id);
+    expect(events.some(event => event.event_type === "MOTOR_ERROR")).toBe(true);
+    expect(await getRefunds(auth.user.id, fixture.checkout.sale.id)).toHaveLength(0);
 
     const sale = await getSale(fixture.checkout.sale.id);
     const command = await getCommand(fixture.checkout.dispense_command.id);

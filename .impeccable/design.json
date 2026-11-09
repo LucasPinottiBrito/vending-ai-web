@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-09T02:26:08.828698+00:00",
+  "title": "Design System: Vending AI",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Primary",
+        "tonalRamp": [
+          "oklch(0.1500 0.08573 164.62)",
+          "oklch(0.2500 0.08573 164.62)",
+          "oklch(0.3600 0.08573 164.62)",
+          "oklch(0.4800 0.08573 164.62)",
+          "oklch(0.6000 0.08573 164.62)",
+          "oklch(0.7200 0.08573 164.62)",
+          "oklch(0.8400 0.08573 164.62)",
+          "oklch(0.9500 0.08573 164.62)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "Primary foreground",
+        "tonalRamp": [
+          "oklch(0.1500 0.00000 0.00)",
+          "oklch(0.2500 0.00000 0.00)",
+          "oklch(0.3600 0.00000 0.00)",
+          "oklch(0.4800 0.00000 0.00)",
+          "oklch(0.6000 0.00000 0.00)",
+          "oklch(0.7200 0.00000 0.00)",
+          "oklch(0.8400 0.00000 0.00)",
+          "oklch(0.9500 0.00000 0.00)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "Background",
+        "tonalRamp": [
+          "oklch(0.1500 0.00447 134.85)",
+          "oklch(0.2500 0.00447 134.85)",
+          "oklch(0.3600 0.00447 134.85)",
+          "oklch(0.4800 0.00447 134.85)",
+          "oklch(0.6000 0.00447 134.85)",
+          "oklch(0.7200 0.00447 134.85)",
+          "oklch(0.8400 0.00447 134.85)",
+          "oklch(0.9500 0.00447 134.85)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Foreground",
+        "tonalRamp": [
+          "oklch(0.1500 0.02188 161.07)",
+          "oklch(0.2500 0.02188 161.07)",
+          "oklch(0.3600 0.02188 161.07)",
+          "oklch(0.4800 0.02188 161.07)",
+          "oklch(0.6000 0.02188 161.07)",
+          "oklch(0.7200 0.02188 161.07)",
+          "oklch(0.8400 0.02188 161.07)",
+          "oklch(0.9500 0.02188 161.07)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card",
+        "tonalRamp": [
+          "oklch(0.1500 0.00000 0.00)",
+          "oklch(0.2500 0.00000 0.00)",
+          "oklch(0.3600 0.00000 0.00)",
+          "oklch(0.4800 0.00000 0.00)",
+          "oklch(0.6000 0.00000 0.00)",
+          "oklch(0.7200 0.00000 0.00)",
+          "oklch(0.8400 0.00000 0.00)",
+          "oklch(0.9500 0.00000 0.00)"
+        ]
+      },
+      "secondary": {
+        "role": "primary",
+        "displayName": "Secondary",
+        "tonalRamp": [
+          "oklch(0.1500 0.01579 154.46)",
+          "oklch(0.2500 0.01579 154.46)",
+          "oklch(0.3600 0.01579 154.46)",
+          "oklch(0.4800 0.01579 154.46)",
+          "oklch(0.6000 0.01579 154.46)",
+          "oklch(0.7200 0.01579 154.46)",
+          "oklch(0.8400 0.01579 154.46)",
+          "oklch(0.9500 0.01579 154.46)"
+        ]
+      },
+      "secondary-foreground": {
+        "role": "primary",
+        "displayName": "Secondary foreground",
+        "tonalRamp": [
+          "oklch(0.1500 0.06648 164.94)",
+          "oklch(0.2500 0.06648 164.94)",
+          "oklch(0.3600 0.06648 164.94)",
+          "oklch(0.4800 0.06648 164.94)",
+          "oklch(0.6000 0.06648 164.94)",
+          "oklch(0.7200 0.06648 164.94)",
+          "oklch(0.8400 0.06648 164.94)",
+          "oklch(0.9500 0.06648 164.94)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(0.1500 0.00786 139.44)",
+          "oklch(0.2500 0.00786 139.44)",
+          "oklch(0.3600 0.00786 139.44)",
+          "oklch(0.4800 0.00786 139.44)",
+          "oklch(0.6000 0.00786 139.44)",
+          "oklch(0.7200 0.00786 139.44)",
+          "oklch(0.8400 0.00786 139.44)",
+          "oklch(0.9500 0.00786 139.44)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted foreground",
+        "tonalRamp": [
+          "oklch(0.1500 0.02329 163.82)",
+          "oklch(0.2500 0.02329 163.82)",
+          "oklch(0.3600 0.02329 163.82)",
+          "oklch(0.4800 0.02329 163.82)",
+          "oklch(0.6000 0.02329 163.82)",
+          "oklch(0.7200 0.02329 163.82)",
+          "oklch(0.8400 0.02329 163.82)",
+          "oklch(0.9500 0.02329 163.82)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Border",
+        "tonalRamp": [
+          "oklch(0.1500 0.01548 145.45)",
+          "oklch(0.2500 0.01548 145.45)",
+          "oklch(0.3600 0.01548 145.45)",
+          "oklch(0.4800 0.01548 145.45)",
+          "oklch(0.6000 0.01548 145.45)",
+          "oklch(0.7200 0.01548 145.45)",
+          "oklch(0.8400 0.01548 145.45)",
+          "oklch(0.9500 0.01548 145.45)"
+        ]
+      },
+      "input": {
+        "role": "neutral",
+        "displayName": "Input",
+        "tonalRamp": [
+          "oklch(0.1500 0.02317 155.82)",
+          "oklch(0.2500 0.02317 155.82)",
+          "oklch(0.3600 0.02317 155.82)",
+          "oklch(0.4800 0.02317 155.82)",
+          "oklch(0.6000 0.02317 155.82)",
+          "oklch(0.7200 0.02317 155.82)",
+          "oklch(0.8400 0.02317 155.82)",
+          "oklch(0.9500 0.02317 155.82)"
+        ]
+      },
+      "account-surface": {
+        "role": "neutral",
+        "displayName": "Account surface",
+        "tonalRamp": [
+          "oklch(0.1500 0.01085 149.86)",
+          "oklch(0.2500 0.01085 149.86)",
+          "oklch(0.3600 0.01085 149.86)",
+          "oklch(0.4800 0.01085 149.86)",
+          "oklch(0.6000 0.01085 149.86)",
+          "oklch(0.7200 0.01085 149.86)",
+          "oklch(0.8400 0.01085 149.86)",
+          "oklch(0.9500 0.01085 149.86)"
+        ]
+      },
+      "sidebar": {
+        "role": "primary",
+        "displayName": "Sidebar",
+        "tonalRamp": [
+          "oklch(0.1500 0.05081 170.94)",
+          "oklch(0.2500 0.05081 170.94)",
+          "oklch(0.3600 0.05081 170.94)",
+          "oklch(0.4800 0.05081 170.94)",
+          "oklch(0.6000 0.05081 170.94)",
+          "oklch(0.7200 0.05081 170.94)",
+          "oklch(0.8400 0.05081 170.94)",
+          "oklch(0.9500 0.05081 170.94)"
+        ]
+      },
+      "sidebar-foreground": {
+        "role": "primary",
+        "displayName": "Sidebar foreground",
+        "tonalRamp": [
+          "oklch(0.1500 0.01159 153.67)",
+          "oklch(0.2500 0.01159 153.67)",
+          "oklch(0.3600 0.01159 153.67)",
+          "oklch(0.4800 0.01159 153.67)",
+          "oklch(0.6000 0.01159 153.67)",
+          "oklch(0.7200 0.01159 153.67)",
+          "oklch(0.8400 0.01159 153.67)",
+          "oklch(0.9500 0.01159 153.67)"
+        ]
+      },
+      "sidebar-accent": {
+        "role": "primary",
+        "displayName": "Sidebar accent",
+        "tonalRamp": [
+          "oklch(0.1500 0.05567 167.27)",
+          "oklch(0.2500 0.05567 167.27)",
+          "oklch(0.3600 0.05567 167.27)",
+          "oklch(0.4800 0.05567 167.27)",
+          "oklch(0.6000 0.05567 167.27)",
+          "oklch(0.7200 0.05567 167.27)",
+          "oklch(0.8400 0.05567 167.27)",
+          "oklch(0.9500 0.05567 167.27)"
+        ]
+      },
+      "sidebar-border": {
+        "role": "primary",
+        "displayName": "Sidebar border",
+        "tonalRamp": [
+          "oklch(0.1500 0.04661 162.89)",
+          "oklch(0.2500 0.04661 162.89)",
+          "oklch(0.3600 0.04661 162.89)",
+          "oklch(0.4800 0.04661 162.89)",
+          "oklch(0.6000 0.04661 162.89)",
+          "oklch(0.7200 0.04661 162.89)",
+          "oklch(0.8400 0.04661 162.89)",
+          "oklch(0.9500 0.04661 162.89)"
+        ]
+      },
+      "sidebar-ring": {
+        "role": "primary",
+        "displayName": "Sidebar ring",
+        "tonalRamp": [
+          "oklch(0.1500 0.05711 152.93)",
+          "oklch(0.2500 0.05711 152.93)",
+          "oklch(0.3600 0.05711 152.93)",
+          "oklch(0.4800 0.05711 152.93)",
+          "oklch(0.6000 0.05711 152.93)",
+          "oklch(0.7200 0.05711 152.93)",
+          "oklch(0.8400 0.05711 152.93)",
+          "oklch(0.9500 0.05711 152.93)"
+        ]
+      },
+      "success": {
+        "role": "neutral",
+        "displayName": "Success",
+        "tonalRamp": [
+          "oklch(0.1500 0.08573 164.62)",
+          "oklch(0.2500 0.08573 164.62)",
+          "oklch(0.3600 0.08573 164.62)",
+          "oklch(0.4800 0.08573 164.62)",
+          "oklch(0.6000 0.08573 164.62)",
+          "oklch(0.7200 0.08573 164.62)",
+          "oklch(0.8400 0.08573 164.62)",
+          "oklch(0.9500 0.08573 164.62)"
+        ]
+      },
+      "success-surface": {
+        "role": "neutral",
+        "displayName": "Success surface",
+        "tonalRamp": [
+          "oklch(0.1500 0.01579 154.46)",
+          "oklch(0.2500 0.01579 154.46)",
+          "oklch(0.3600 0.01579 154.46)",
+          "oklch(0.4800 0.01579 154.46)",
+          "oklch(0.6000 0.01579 154.46)",
+          "oklch(0.7200 0.01579 154.46)",
+          "oklch(0.8400 0.01579 154.46)",
+          "oklch(0.9500 0.01579 154.46)"
+        ]
+      },
+      "warning": {
+        "role": "neutral",
+        "displayName": "Warning",
+        "tonalRamp": [
+          "oklch(0.1500 0.10342 65.57)",
+          "oklch(0.2500 0.10342 65.57)",
+          "oklch(0.3600 0.10342 65.57)",
+          "oklch(0.4800 0.10342 65.57)",
+          "oklch(0.6000 0.10342 65.57)",
+          "oklch(0.7200 0.10342 65.57)",
+          "oklch(0.8400 0.10342 65.57)",
+          "oklch(0.9500 0.10342 65.57)"
+        ]
+      },
+      "warning-surface": {
+        "role": "neutral",
+        "displayName": "Warning surface",
+        "tonalRamp": [
+          "oklch(0.1500 0.03359 86.31)",
+          "oklch(0.2500 0.03359 86.31)",
+          "oklch(0.3600 0.03359 86.31)",
+          "oklch(0.4800 0.03359 86.31)",
+          "oklch(0.6000 0.03359 86.31)",
+          "oklch(0.7200 0.03359 86.31)",
+          "oklch(0.8400 0.03359 86.31)",
+          "oklch(0.9500 0.03359 86.31)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "Destructive",
+        "tonalRamp": [
+          "oklch(0.1500 0.16057 24.78)",
+          "oklch(0.2500 0.16057 24.78)",
+          "oklch(0.3600 0.16057 24.78)",
+          "oklch(0.4800 0.16057 24.78)",
+          "oklch(0.6000 0.16057 24.78)",
+          "oklch(0.7200 0.16057 24.78)",
+          "oklch(0.8400 0.16057 24.78)",
+          "oklch(0.9500 0.16057 24.78)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Título do catálogo a partir de 640px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Catálogo móvel e título administrativo a partir de 640px."
+      },
+      "page-title": {
+        "displayName": "Título de página",
+        "purpose": "Título administrativo móvel e valores tabulares do painel."
+      },
+      "title": {
+        "displayName": "Título",
+        "purpose": "Nome da máquina."
+      },
+      "body": {
+        "displayName": "Corpo",
+        "purpose": "Texto base da aplicação."
+      },
+      "body-small": {
+        "displayName": "Corpo compacto",
+        "purpose": "Descrições de página e máquina com entrelinha ampliada."
+      },
+      "label": {
+        "displayName": "Rótulo",
+        "purpose": "Botões e navegação."
+      },
+      "caption": {
+        "displayName": "Legenda",
+        "purpose": "Última comunicação e detalhes das métricas."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-elevation",
+        "value": "0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1)",
+        "purpose": "Menus Sheet sobrepostos; conteúdo comum permanece plano."
+      },
+      {
+        "name": "button-focus",
+        "value": "0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent)",
+        "purpose": "Anel de foco dos botões, somado ao outline global de 2px/3px."
+      },
+      {
+        "name": "input-focus",
+        "value": "0 0 0 3px color-mix(in oklab, var(--ring) 30%, transparent)",
+        "purpose": "Anel de foco dos campos."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Transições padrão de interação."
+      },
+      {
+        "name": "sheet-transition",
+        "value": "200ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Revelação e fechamento do menu."
+      },
+      {
+        "name": "overlay-transition",
+        "value": "100ms",
+        "purpose": "Entrada e saída do overlay."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion reduz animação e transição; scroll-behavior auto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão Primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Variante compartilhada de botão; padrão de 44px.",
+      "html": "<button type=\"button\" class=\"ds-button ds-button-primary\">Ver produtos</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid transparent;border-radius:var(--radius,12px);font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all 150ms cubic-bezier(.4,0,.2,1);font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-button:focus-visible{outline:2px solid var(--ring,#146247);outline-offset:3px;border-color:var(--ring,#146247);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,#146247) 50%,transparent)}.ds-button:active:not([aria-haspopup]){transform:translateY(1px)}.ds-button:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}@media(pointer:coarse){.ds-button{min-height:44px}}.ds-button-primary{background:var(--primary,#146247);color:var(--primary-foreground,#fff);}.ds-button-primary:hover{background:color-mix(in oklab,var(--primary,#146247) 80%,transparent);}"
+    },
+    {
+      "name": "Botão Contorno",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Variante compartilhada de botão; padrão de 44px.",
+      "html": "<button type=\"button\" class=\"ds-button ds-button-outline\">Tentar novamente</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid transparent;border-radius:var(--radius,12px);font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all 150ms cubic-bezier(.4,0,.2,1);font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-button:focus-visible{outline:2px solid var(--ring,#146247);outline-offset:3px;border-color:var(--ring,#146247);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,#146247) 50%,transparent)}.ds-button:active:not([aria-haspopup]){transform:translateY(1px)}.ds-button:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}@media(pointer:coarse){.ds-button{min-height:44px}}.ds-button-outline{background:var(--background,#f7f9f6);color:var(--foreground,#202d26);border-color:var(--border,#d8e1d8);}.ds-button-outline:hover{background:var(--muted,#eef2ed);}"
+    },
+    {
+      "name": "Botão Secundário",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Variante compartilhada de botão; padrão de 44px.",
+      "html": "<button type=\"button\" class=\"ds-button ds-button-secondary\">Continuar</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid transparent;border-radius:var(--radius,12px);font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all 150ms cubic-bezier(.4,0,.2,1);font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-button:focus-visible{outline:2px solid var(--ring,#146247);outline-offset:3px;border-color:var(--ring,#146247);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,#146247) 50%,transparent)}.ds-button:active:not([aria-haspopup]){transform:translateY(1px)}.ds-button:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}@media(pointer:coarse){.ds-button{min-height:44px}}.ds-button-secondary{background:var(--secondary,#e4efe7);color:var(--secondary-foreground,#174d39);}.ds-button-secondary:hover{background:color-mix(in oklch,var(--secondary,#e4efe7),var(--foreground,#202d26) 5%);}"
+    },
+    {
+      "name": "Botão Ghost",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Variante compartilhada de botão; padrão de 44px.",
+      "html": "<button type=\"button\" class=\"ds-button ds-button-ghost\">Início</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid transparent;border-radius:var(--radius,12px);font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all 150ms cubic-bezier(.4,0,.2,1);font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-button:focus-visible{outline:2px solid var(--ring,#146247);outline-offset:3px;border-color:var(--ring,#146247);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,#146247) 50%,transparent)}.ds-button:active:not([aria-haspopup]){transform:translateY(1px)}.ds-button:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}@media(pointer:coarse){.ds-button{min-height:44px}}.ds-button-ghost{background:transparent;color:var(--foreground,#202d26);}.ds-button-ghost:hover{background:var(--muted,#eef2ed);}"
+    },
+    {
+      "name": "Botão Destrutivo",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Variante compartilhada de botão; padrão de 44px.",
+      "html": "<button type=\"button\" class=\"ds-button ds-button-destructive\">Excluir</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid transparent;border-radius:var(--radius,12px);font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all 150ms cubic-bezier(.4,0,.2,1);font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-button:focus-visible{outline:2px solid var(--ring,#146247);outline-offset:3px;border-color:var(--ring,#146247);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,#146247) 50%,transparent)}.ds-button:active:not([aria-haspopup]){transform:translateY(1px)}.ds-button:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}@media(pointer:coarse){.ds-button{min-height:44px}}.ds-button-destructive{background:color-mix(in oklab,var(--destructive,#b13535) 10%,transparent);color:var(--destructive,#b13535);}.ds-button-destructive:hover{background:color-mix(in oklab,var(--destructive,#b13535) 20%,transparent);}"
+    },
+    {
+      "name": "Botão Link",
+      "kind": "button",
+      "refersTo": "button-link",
+      "description": "Variante compartilhada de botão; padrão de 44px.",
+      "html": "<button type=\"button\" class=\"ds-button ds-button-link\">Ver histórico</button>",
+      "css": ".ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 16px;border:1px solid transparent;border-radius:var(--radius,12px);font-size:14px;line-height:20px;font-weight:500;white-space:nowrap;cursor:pointer;transition:all 150ms cubic-bezier(.4,0,.2,1);font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-button:focus-visible{outline:2px solid var(--ring,#146247);outline-offset:3px;border-color:var(--ring,#146247);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,#146247) 50%,transparent)}.ds-button:active:not([aria-haspopup]){transform:translateY(1px)}.ds-button:disabled{pointer-events:none;opacity:.5}@media(prefers-reduced-motion:reduce){.ds-button{transition-duration:.01ms}}@media(pointer:coarse){.ds-button{min-height:44px}}.ds-button-link{background:transparent;color:var(--primary,#146247);text-underline-offset:4px;}.ds-button-link:hover{text-decoration:underline;}"
+    },
+    {
+      "name": "Campo de texto",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Campo com foco, invalidez e tamanho de texto responsivo.",
+      "html": "<input class=\"ds-input\" aria-label=\"Nome da máquina\" placeholder=\"Nome da máquina\" />",
+      "css": ".ds-input{display:block;width:100%;height:44px;padding:8px 12px;border:1px solid var(--input,#b7c7bc);border-radius:var(--radius,12px);background:var(--card,#fff);color:var(--foreground,#202d26);font-size:16px;line-height:24px;transition:color 150ms,background-color 150ms,border-color 150ms;font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-input::placeholder{color:var(--muted-foreground,#54645c);opacity:1}.ds-input:focus-visible{outline:none;border-color:var(--ring,#146247);box-shadow:0 0 0 3px color-mix(in oklab,var(--ring,#146247) 30%,transparent)}.ds-input[aria-invalid=true]{border-color:var(--destructive,#b13535);box-shadow:0 0 0 3px color-mix(in oklab,var(--destructive,#b13535) 20%,transparent)}.ds-input:disabled{pointer-events:none;opacity:.5;cursor:not-allowed;background:color-mix(in oklab,var(--input,#b7c7bc) 50%,transparent)}@media(min-width:768px){.ds-input{font-size:14px;line-height:20px}}@media(prefers-reduced-motion:reduce){.ds-input{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Navegação administrativa",
+      "kind": "nav",
+      "description": "Destino persistente com contraste da área operacional.",
+      "html": "<nav class=\"ds-admin-nav\" aria-label=\"Administração\"><a href=\"#painel\" aria-current=\"page\">Painel</a><a href=\"#maquinas\">Máquinas</a><a href=\"#produtos\">Produtos</a></nav>",
+      "css": ".ds-admin-nav{display:flex;flex-direction:column;gap:4px;padding:12px;background:var(--sidebar,#153e32);color:var(--sidebar-foreground,#edf5ef);border-radius:calc(var(--radius,12px)*1.4);font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-admin-nav a{display:flex;align-items:center;min-height:44px;padding:8px 12px;border-radius:var(--radius,12px);font-size:14px;line-height:20px;font-weight:500;color:inherit;text-decoration:none;transition:color 150ms,background-color 150ms}.ds-admin-nav a:hover{background:var(--sidebar-accent,#295444);color:#fff}.ds-admin-nav a[aria-current=page]{background:var(--sidebar-primary,#e4efe7);color:var(--sidebar-primary-foreground,#153e32)}.ds-admin-nav a:focus-visible{outline:2px solid var(--sidebar-ring,#b7dec1);outline-offset:3px}@media(prefers-reduced-motion:reduce){.ds-admin-nav a{transition-duration:.01ms}}"
+    },
+    {
+      "name": "Estado offline",
+      "kind": "chip",
+      "refersTo": "machine-status-offline",
+      "description": "Informativo; ícone e texto acompanham o aviso. Não é um controle.",
+      "html": "<span class=\"ds-status\"><svg viewBox=\"0 0 24 24\" width=\"12\" height=\"12\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6m0-6 6 6\"/></svg>Offline</span>",
+      "css": ".ds-status{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:20px;width:fit-content;padding:4px 10px;border:1px solid transparent;border-radius:calc(var(--radius,12px)*2.6);background:var(--warning-surface,#fff4dc);color:var(--warning,#86510c);font-size:12px;line-height:16px;font-weight:500;white-space:nowrap;font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-status svg{flex-shrink:0}"
+    },
+    {
+      "name": "Cartão compartilhado",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Superfície plana; título base de 16px, sem herdar a composição especial da máquina.",
+      "html": "<section class=\"ds-card\"><header class=\"ds-card-header\"><h2 class=\"ds-card-title\">Perfil</h2><p class=\"ds-card-description\">Dados principais da sua conta</p></header><div class=\"ds-card-content\">Conteúdo da conta</div></section>",
+      "css": ".ds-card{display:flex;flex-direction:column;gap:20px;padding:20px 0;overflow:hidden;border:1px solid var(--border,#d8e1d8);border-radius:calc(var(--radius,12px)*1.4);background:var(--card,#fff);color:var(--card-foreground,#202d26);font-size:14px;line-height:20px;font-family:var(--font-geist-sans, Geist),ui-sans-serif,system-ui,sans-serif;}.ds-card-header{display:grid;gap:4px;padding:0 20px}.ds-card-title{margin:0;font-size:16px;font-weight:500;line-height:1.375}.ds-card-description{margin:0;font-size:14px;color:var(--muted-foreground,#54645c)}.ds-card-content{padding:0 20px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Sinalização de campus",
+    "overview": "Uma interface clara para encontrar uma máquina, reconhecer seu estado e escolher o próximo destino. Superfícies claras, texto grafite, verde profundo e títulos moderados dão à compra móvel e à administração uma linguagem comum. A marca aparece de forma contida; localização, dados e ações conduzem a leitura.\n\nEste registro descreve a implementação concluída da etapa 3: sistema compartilhado, moldura e navegação por perfil, seleção de máquinas, navegação da conta e painel administrativo exemplar. A fonte de verdade é o código construído, confrontado com as oito capturas finais em `docs/etapa3/final/` e suas medições. Não existe composição aprovada nem QUALITY BAR externo. As jornadas completas do cliente ficam para a etapa 4, a arquitetura administrativa para a etapa 5 e o pagamento sandbox para a etapa 6.",
+    "keyCharacteristics": [
+      "Superfícies claras e verde de orientação.",
+      "Geist sem serifa com escala moderada e números tabulares.",
+      "Destinos ativos persistentes, inclusive nas rotas filhas.",
+      "Disponibilidade textual e ação coerente com os dados da API.",
+      "Bordas finas, cantos suaves e profundidade reservada aos menus."
+    ],
+    "rules": [
+      {
+        "name": "The Availability Rule",
+        "body": "A cor e a ação de compra seguem `can_sell`; um status nominal ONLINE não autoriza uma aparência de compra disponível.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Typeface Rule",
+        "body": "Títulos, corpo e navegação usam a mesma família Geist; os números da operação ganham alinhamento tabular, sem mudar para uma família de exibição.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Content Rule",
+        "body": "Use bordas e superfícies para agrupar conteúdo; reserve a sombra de menu para elementos que realmente se sobrepõem à página.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** reutilizar Geist, os tokens semânticos e a escala existente antes de criar uma variação.",
+      "**Do** preservar destinos ativos nas rotas filhas e fechar menus móveis após a navegação.",
+      "**Do** mostrar estado com texto e ícone, mantendo a ação coerente com `can_sell`.",
+      "**Do** verificar foco, redução de movimento, alvos de toque e quebra de linhas ao estender a fundação.",
+      "**Do** aplicar a fundação às jornadas da etapa 4 e aos módulos da etapa 5 com evidência própria de cada superfície."
+    ],
+    "donts": [
+      "**Don't** criar disponibilidade, métricas ou dados para preencher espaço visual.",
+      "**Don't** trocar a família sem serifa por uma fonte ornamental ou reintroduzir a referência circular de fonte.",
+      "**Don't** usar sombras de menu como padrão de cartões e métricas.",
+      "**Don't** tratar a carteira herdada, a home ilustrativa ou o tema escuro como redesign completo ou modelo definitivo das próximas etapas.",
+      "**Don't** assumir que os limites medidos nas superfícies da etapa 3 comprovam paridade de todas as páginas."
+    ]
+  }
+}

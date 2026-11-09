@@ -1,0 +1,625 @@
+{
+  "moves": [
+    {
+      "from": "backend/src/controllers/AuthController.js",
+      "to": "backend/src/modules/auth/AuthController.js"
+    },
+    {
+      "from": "backend/src/controllers/ChartController.js",
+      "to": "backend/src/modules/admin/ChartController.js"
+    },
+    {
+      "from": "backend/src/controllers/DashboardController.js",
+      "to": "backend/src/modules/admin/DashboardController.js"
+    },
+    {
+      "from": "backend/src/controllers/HealthController.js",
+      "to": "backend/src/modules/health/HealthController.js"
+    },
+    {
+      "from": "backend/src/controllers/ImportExportController.js",
+      "to": "backend/src/modules/admin/ImportExportController.js"
+    },
+    {
+      "from": "backend/src/controllers/InventoryController.js",
+      "to": "backend/src/modules/machines/InventoryController.js"
+    },
+    {
+      "from": "backend/src/controllers/LogController.js",
+      "to": "backend/src/modules/audit/LogController.js"
+    },
+    {
+      "from": "backend/src/controllers/MachineController.js",
+      "to": "backend/src/modules/machines/MachineController.js"
+    },
+    {
+      "from": "backend/src/controllers/PaymentController.js",
+      "to": "backend/src/modules/payments/PaymentController.js"
+    },
+    {
+      "from": "backend/src/controllers/ProductController.js",
+      "to": "backend/src/modules/catalog/ProductController.js"
+    },
+    {
+      "from": "backend/src/controllers/ReportController.js",
+      "to": "backend/src/modules/admin/ReportController.js"
+    },
+    {
+      "from": "backend/src/controllers/SaleController.js",
+      "to": "backend/src/modules/orders/SaleController.js"
+    },
+    {
+      "from": "backend/src/controllers/SlotController.js",
+      "to": "backend/src/modules/machines/SlotController.js"
+    },
+    {
+      "from": "backend/src/controllers/UserController.js",
+      "to": "backend/src/modules/auth/UserController.js"
+    },
+    {
+      "from": "backend/src/controllers/WalletController.js",
+      "to": "backend/src/modules/payments/WalletController.js"
+    },
+    {
+      "from": "backend/src/services/AuthService.js",
+      "to": "backend/src/modules/auth/AuthService.js"
+    },
+    {
+      "from": "backend/src/services/ChartService.js",
+      "to": "backend/src/modules/admin/ChartService.js"
+    },
+    {
+      "from": "backend/src/services/DashboardService.js",
+      "to": "backend/src/modules/admin/DashboardService.js"
+    },
+    {
+      "from": "backend/src/services/DispenseCommandService.js",
+      "to": "backend/src/modules/orders/DispenseCommandService.js"
+    },
+    {
+      "from": "backend/src/services/HealthService.js",
+      "to": "backend/src/modules/health/HealthService.js"
+    },
+    {
+      "from": "backend/src/services/ImportExportService.js",
+      "to": "backend/src/modules/admin/ImportExportService.js"
+    },
+    {
+      "from": "backend/src/services/InventoryService.js",
+      "to": "backend/src/modules/machines/InventoryService.js"
+    },
+    {
+      "from": "backend/src/services/LogService.js",
+      "to": "backend/src/modules/audit/LogService.js"
+    },
+    {
+      "from": "backend/src/services/MachineEventService.js",
+      "to": "backend/src/modules/machines/MachineEventService.js"
+    },
+    {
+      "from": "backend/src/services/MachineService.js",
+      "to": "backend/src/modules/machines/MachineService.js"
+    },
+    {
+      "from": "backend/src/services/MqttService.js",
+      "to": "backend/src/modules/machines/MqttService.js"
+    },
+    {
+      "from": "backend/src/services/PaymentService.js",
+      "to": "backend/src/modules/payments/PaymentService.js"
+    },
+    {
+      "from": "backend/src/services/ProductService.js",
+      "to": "backend/src/modules/catalog/ProductService.js"
+    },
+    {
+      "from": "backend/src/services/ReportService.js",
+      "to": "backend/src/modules/admin/ReportService.js"
+    },
+    {
+      "from": "backend/src/services/SaleService.js",
+      "to": "backend/src/modules/orders/SaleService.js"
+    },
+    {
+      "from": "backend/src/services/SlotService.js",
+      "to": "backend/src/modules/machines/SlotService.js"
+    },
+    {
+      "from": "backend/src/services/UserService.js",
+      "to": "backend/src/modules/auth/UserService.js"
+    },
+    {
+      "from": "backend/src/services/WalletService.js",
+      "to": "backend/src/modules/payments/WalletService.js"
+    },
+    {
+      "from": "backend/src/dao/DashboardDAO.js",
+      "to": "backend/src/modules/admin/DashboardDAO.js"
+    },
+    {
+      "from": "backend/src/dao/DispenseCommandDAO.js",
+      "to": "backend/src/modules/orders/DispenseCommandDAO.js"
+    },
+    {
+      "from": "backend/src/dao/InventoryDAO.js",
+      "to": "backend/src/modules/machines/InventoryDAO.js"
+    },
+    {
+      "from": "backend/src/dao/LogDAO.js",
+      "to": "backend/src/modules/audit/LogDAO.js"
+    },
+    {
+      "from": "backend/src/dao/MachineDAO.js",
+      "to": "backend/src/modules/machines/MachineDAO.js"
+    },
+    {
+      "from": "backend/src/dao/MachineEventDAO.js",
+      "to": "backend/src/modules/machines/MachineEventDAO.js"
+    },
+    {
+      "from": "backend/src/dao/PaymentDAO.js",
+      "to": "backend/src/modules/payments/PaymentDAO.js"
+    },
+    {
+      "from": "backend/src/dao/ProductDAO.js",
+      "to": "backend/src/modules/catalog/ProductDAO.js"
+    },
+    {
+      "from": "backend/src/dao/ReportDAO.js",
+      "to": "backend/src/modules/admin/ReportDAO.js"
+    },
+    {
+      "from": "backend/src/dao/SaleDAO.js",
+      "to": "backend/src/modules/orders/SaleDAO.js"
+    },
+    {
+      "from": "backend/src/dao/SaleItemDAO.js",
+      "to": "backend/src/modules/orders/SaleItemDAO.js"
+    },
+    {
+      "from": "backend/src/dao/SlotDAO.js",
+      "to": "backend/src/modules/machines/SlotDAO.js"
+    },
+    {
+      "from": "backend/src/dao/UserDAO.js",
+      "to": "backend/src/modules/auth/UserDAO.js"
+    },
+    {
+      "from": "backend/src/dao/WalletDAO.js",
+      "to": "backend/src/modules/payments/WalletDAO.js"
+    },
+    {
+      "from": "backend/src/dao/WalletTransactionDAO.js",
+      "to": "backend/src/modules/payments/WalletTransactionDAO.js"
+    },
+    {
+      "from": "backend/src/models/DispenseCommandModel.js",
+      "to": "backend/src/modules/orders/DispenseCommandModel.js"
+    },
+    {
+      "from": "backend/src/models/InventoryModel.js",
+      "to": "backend/src/modules/machines/InventoryModel.js"
+    },
+    {
+      "from": "backend/src/models/LogModel.js",
+      "to": "backend/src/modules/audit/LogModel.js"
+    },
+    {
+      "from": "backend/src/models/MachineEventModel.js",
+      "to": "backend/src/modules/machines/MachineEventModel.js"
+    },
+    {
+      "from": "backend/src/models/MachineModel.js",
+      "to": "backend/src/modules/machines/MachineModel.js"
+    },
+    {
+      "from": "backend/src/models/PaymentModel.js",
+      "to": "backend/src/modules/payments/PaymentModel.js"
+    },
+    {
+      "from": "backend/src/models/ProductModel.js",
+      "to": "backend/src/modules/catalog/ProductModel.js"
+    },
+    {
+      "from": "backend/src/models/SaleItemModel.js",
+      "to": "backend/src/modules/orders/SaleItemModel.js"
+    },
+    {
+      "from": "backend/src/models/SaleModel.js",
+      "to": "backend/src/modules/orders/SaleModel.js"
+    },
+    {
+      "from": "backend/src/models/SlotModel.js",
+      "to": "backend/src/modules/machines/SlotModel.js"
+    },
+    {
+      "from": "backend/src/models/UserModel.js",
+      "to": "backend/src/modules/auth/UserModel.js"
+    },
+    {
+      "from": "backend/src/models/WalletModel.js",
+      "to": "backend/src/modules/payments/WalletModel.js"
+    },
+    {
+      "from": "backend/src/models/WalletTransactionModel.js",
+      "to": "backend/src/modules/payments/WalletTransactionModel.js"
+    },
+    {
+      "from": "backend/src/routes/AuthRoutes.js",
+      "to": "backend/src/modules/auth/AuthRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/ChartRoutes.js",
+      "to": "backend/src/modules/admin/ChartRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/DashboardRoutes.js",
+      "to": "backend/src/modules/admin/DashboardRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/HealthRoutes.js",
+      "to": "backend/src/modules/health/HealthRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/ImportExportRoutes.js",
+      "to": "backend/src/modules/admin/ImportExportRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/index.js",
+      "to": "backend/src/modules/router.js"
+    },
+    {
+      "from": "backend/src/routes/InventoryRoutes.js",
+      "to": "backend/src/modules/machines/InventoryRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/LogRoutes.js",
+      "to": "backend/src/modules/audit/LogRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/MachineRoutes.js",
+      "to": "backend/src/modules/machines/MachineRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/PaymentRoutes.js",
+      "to": "backend/src/modules/payments/PaymentRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/ProductRoutes.js",
+      "to": "backend/src/modules/catalog/ProductRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/ReportRoutes.js",
+      "to": "backend/src/modules/admin/ReportRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/SaleRoutes.js",
+      "to": "backend/src/modules/orders/SaleRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/SlotRoutes.js",
+      "to": "backend/src/modules/machines/SlotRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/UserRoutes.js",
+      "to": "backend/src/modules/auth/UserRoutes.js"
+    },
+    {
+      "from": "backend/src/routes/WalletRoutes.js",
+      "to": "backend/src/modules/payments/WalletRoutes.js"
+    },
+    {
+      "from": "backend/src/validators/authValidator.js",
+      "to": "backend/src/modules/auth/authValidator.js"
+    },
+    {
+      "from": "backend/src/validators/chartValidator.js",
+      "to": "backend/src/modules/admin/chartValidator.js"
+    },
+    {
+      "from": "backend/src/validators/commonValidator.js",
+      "to": "backend/src/modules/admin/commonValidator.js"
+    },
+    {
+      "from": "backend/src/validators/importExportValidator.js",
+      "to": "backend/src/modules/admin/importExportValidator.js"
+    },
+    {
+      "from": "backend/src/validators/inventoryValidator.js",
+      "to": "backend/src/modules/machines/inventoryValidator.js"
+    },
+    {
+      "from": "backend/src/validators/logValidator.js",
+      "to": "backend/src/modules/audit/logValidator.js"
+    },
+    {
+      "from": "backend/src/validators/machineValidator.js",
+      "to": "backend/src/modules/machines/machineValidator.js"
+    },
+    {
+      "from": "backend/src/validators/paymentValidator.js",
+      "to": "backend/src/modules/payments/paymentValidator.js"
+    },
+    {
+      "from": "backend/src/validators/productValidator.js",
+      "to": "backend/src/modules/catalog/productValidator.js"
+    },
+    {
+      "from": "backend/src/validators/reportValidator.js",
+      "to": "backend/src/modules/admin/reportValidator.js"
+    },
+    {
+      "from": "backend/src/validators/saleValidator.js",
+      "to": "backend/src/modules/orders/saleValidator.js"
+    },
+    {
+      "from": "backend/src/validators/slotValidator.js",
+      "to": "backend/src/modules/machines/slotValidator.js"
+    },
+    {
+      "from": "backend/src/validators/userValidator.js",
+      "to": "backend/src/modules/auth/userValidator.js"
+    },
+    {
+      "from": "backend/src/validators/walletValidator.js",
+      "to": "backend/src/modules/payments/walletValidator.js"
+    },
+    {
+      "from": "backend/src/config/env.js",
+      "to": "backend/src/shared/config/env.js"
+    },
+    {
+      "from": "backend/src/config/mqtt.js",
+      "to": "backend/src/shared/config/mqtt.js"
+    },
+    {
+      "from": "backend/src/config/mysql.js",
+      "to": "backend/src/shared/config/mysql.js"
+    },
+    {
+      "from": "backend/src/middlewares/auth_middleware.js",
+      "to": "backend/src/shared/middlewares/auth_middleware.js"
+    },
+    {
+      "from": "backend/src/middlewares/error_middleware.js",
+      "to": "backend/src/shared/middlewares/error_middleware.js"
+    },
+    {
+      "from": "backend/src/middlewares/log_middleware.js",
+      "to": "backend/src/shared/middlewares/log_middleware.js"
+    },
+    {
+      "from": "backend/src/middlewares/validation_middleware.js",
+      "to": "backend/src/shared/middlewares/validation_middleware.js"
+    },
+    {
+      "from": "backend/src/utils/ApiError.js",
+      "to": "backend/src/shared/utils/ApiError.js"
+    },
+    {
+      "from": "backend/src/utils/esp32Command.js",
+      "to": "backend/src/shared/utils/esp32Command.js"
+    },
+    {
+      "from": "backend/src/utils/fileUpload.js",
+      "to": "backend/src/shared/utils/fileUpload.js"
+    },
+    {
+      "from": "backend/src/utils/jwt.js",
+      "to": "backend/src/shared/utils/jwt.js"
+    },
+    {
+      "from": "backend/src/utils/password.js",
+      "to": "backend/src/shared/utils/password.js"
+    },
+    {
+      "from": "backend/src/utils/response.js",
+      "to": "backend/src/shared/utils/response.js"
+    },
+    {
+      "from": "backend/src/utils/xml.js",
+      "to": "backend/src/shared/utils/xml.js"
+    },
+    {
+      "from": "frontend/components/account/AccountDashboard.tsx",
+      "to": "frontend/features/account/AccountDashboard.tsx"
+    },
+    {
+      "from": "frontend/components/account/AccountSummary.tsx",
+      "to": "frontend/features/account/AccountSummary.tsx"
+    },
+    {
+      "from": "frontend/components/account/MockPaymentCard.tsx",
+      "to": "frontend/features/payments/MockPaymentCard.tsx"
+    },
+    {
+      "from": "frontend/components/account/ProblemReportButton.tsx",
+      "to": "frontend/features/account/ProblemReportButton.tsx"
+    },
+    {
+      "from": "frontend/components/account/PurchasesClient.tsx",
+      "to": "frontend/features/orders/PurchasesClient.tsx"
+    },
+    {
+      "from": "frontend/components/account/PurchaseStatusClient.tsx",
+      "to": "frontend/features/orders/PurchaseStatusClient.tsx"
+    },
+    {
+      "from": "frontend/components/account/PurchaseStatusTimeline.tsx",
+      "to": "frontend/features/orders/PurchaseStatusTimeline.tsx"
+    },
+    {
+      "from": "frontend/components/account/SaleStatusBadge.tsx",
+      "to": "frontend/features/orders/SaleStatusBadge.tsx"
+    },
+    {
+      "from": "frontend/components/account/TopupClient.tsx",
+      "to": "frontend/features/payments/TopupClient.tsx"
+    },
+    {
+      "from": "frontend/components/account/TopupForm.tsx",
+      "to": "frontend/features/payments/TopupForm.tsx"
+    },
+    {
+      "from": "frontend/components/account/WalletBalanceCard.tsx",
+      "to": "frontend/features/payments/WalletBalanceCard.tsx"
+    },
+    {
+      "from": "frontend/components/account/WalletClient.tsx",
+      "to": "frontend/features/payments/WalletClient.tsx"
+    },
+    {
+      "from": "frontend/components/account/WalletTransactionList.tsx",
+      "to": "frontend/features/payments/WalletTransactionList.tsx"
+    },
+    {
+      "from": "frontend/components/admin/AdminDashboard.tsx",
+      "to": "frontend/features/admin/AdminDashboard.tsx"
+    },
+    {
+      "from": "frontend/components/admin/ImportExportAdmin.tsx",
+      "to": "frontend/features/admin/ImportExportAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/InventoryAdmin.tsx",
+      "to": "frontend/features/machines/admin/InventoryAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/InventoryForm.tsx",
+      "to": "frontend/features/machines/admin/InventoryForm.tsx"
+    },
+    {
+      "from": "frontend/components/admin/LogsAdmin.tsx",
+      "to": "frontend/features/audit/LogsAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/MachineForm.tsx",
+      "to": "frontend/features/machines/admin/MachineForm.tsx"
+    },
+    {
+      "from": "frontend/components/admin/MachinesAdmin.tsx",
+      "to": "frontend/features/machines/admin/MachinesAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/PaymentsAdmin.tsx",
+      "to": "frontend/features/payments/admin/PaymentsAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/PendingAdminPage.tsx",
+      "to": "frontend/features/admin/PendingAdminPage.tsx"
+    },
+    {
+      "from": "frontend/components/admin/ProductForm.tsx",
+      "to": "frontend/features/catalog/admin/ProductForm.tsx"
+    },
+    {
+      "from": "frontend/components/admin/ProductsAdmin.tsx",
+      "to": "frontend/features/catalog/admin/ProductsAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/ReportsAdmin.tsx",
+      "to": "frontend/features/admin/ReportsAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/SalesAdmin.tsx",
+      "to": "frontend/features/orders/admin/SalesAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/SlotForm.tsx",
+      "to": "frontend/features/machines/admin/SlotForm.tsx"
+    },
+    {
+      "from": "frontend/components/admin/SlotsAdmin.tsx",
+      "to": "frontend/features/machines/admin/SlotsAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/admin/UsersAdmin.tsx",
+      "to": "frontend/features/auth/admin/UsersAdmin.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/CatalogClient.tsx",
+      "to": "frontend/features/catalog/CatalogClient.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/CheckoutClient.tsx",
+      "to": "frontend/features/orders/checkout/CheckoutClient.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/CheckoutSummary.tsx",
+      "to": "frontend/features/orders/checkout/CheckoutSummary.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/EmptyState.tsx",
+      "to": "frontend/features/catalog/EmptyState.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/MachineHeader.tsx",
+      "to": "frontend/features/catalog/MachineHeader.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/ProductCard.tsx",
+      "to": "frontend/features/catalog/ProductCard.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/ProductDetailClient.tsx",
+      "to": "frontend/features/catalog/ProductDetailClient.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/ProductGrid.tsx",
+      "to": "frontend/features/catalog/ProductGrid.tsx"
+    },
+    {
+      "from": "frontend/components/catalog/ProductImage.tsx",
+      "to": "frontend/features/catalog/ProductImage.tsx"
+    },
+    {
+      "from": "frontend/components/machines/MachineCard.tsx",
+      "to": "frontend/features/machines/MachineCard.tsx"
+    },
+    {
+      "from": "frontend/components/machines/MachineSelector.tsx",
+      "to": "frontend/features/machines/MachineSelector.tsx"
+    },
+    {
+      "from": "frontend/components/machines/MachineStatusBadge.tsx",
+      "to": "frontend/features/machines/MachineStatusBadge.tsx"
+    },
+    {
+      "from": "frontend/components/charts/SalesByMonthChart.tsx",
+      "to": "frontend/features/admin/charts/SalesByMonthChart.tsx"
+    },
+    {
+      "from": "frontend/components/forms/AuthForms.tsx",
+      "to": "frontend/features/auth/AuthForms.tsx"
+    },
+    {
+      "from": "frontend/components/marketing/AdminPreview.tsx",
+      "to": "frontend/features/marketing/AdminPreview.tsx"
+    },
+    {
+      "from": "frontend/components/marketing/FeatureCards.tsx",
+      "to": "frontend/features/marketing/FeatureCards.tsx"
+    },
+    {
+      "from": "frontend/components/marketing/FinalCTA.tsx",
+      "to": "frontend/features/marketing/FinalCTA.tsx"
+    },
+    {
+      "from": "frontend/components/marketing/HeroSection.tsx",
+      "to": "frontend/features/marketing/HeroSection.tsx"
+    },
+    {
+      "from": "frontend/components/marketing/HowItWorks.tsx",
+      "to": "frontend/features/marketing/HowItWorks.tsx"
+    }
+  ],
+  "removed": [
+    "backend/src/config/mongodb.js",
+    "backend/src/interfaces/IController.js",
+    "backend/src/interfaces/IDAO.js",
+    "backend/src/interfaces/IService.js",
+    "frontend/components/reports/ReportsAdmin.tsx",
+    "frontend/components/catalog/MachineStatusBadge.tsx"
+  ],
+  "removedStubs": 52
+}

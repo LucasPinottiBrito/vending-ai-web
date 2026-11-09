@@ -1,9 +1,9 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
-const { hashPassword } = require("../src/utils/password");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
+const { hashPassword } = require("../src/shared/utils/password");
 
 const runId = Date.now();
 const adminEmail = `msi.admin.${runId}@example.com`;
@@ -72,9 +72,7 @@ async function cleanup() {
     await mysql.query("DELETE FROM wallets WHERE user_id IN (?)", [userIds]);
     await mysql.query("DELETE FROM users WHERE id IN (?)", [userIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { "after.slug": { $regex: `^${slugPrefix}` } },
       { "before.slug": { $regex: `^${slugPrefix}` } },
@@ -87,15 +85,11 @@ async function cleanup() {
 }
 
 async function findModuleLogs(eventType) {
-  const db = await mongodb.getMongoDb();
-  return db
-    .collection("logs")
-    .find({
+  return audit.findLogs({
       event_type: eventType,
       table: { $in: ["machines", "slots", "inventory"] },
       username: adminEmail,
-    })
-    .toArray();
+    });
 }
 
 describe("machines, slots and inventory routes", () => {
@@ -116,7 +110,6 @@ describe("machines, slots and inventory routes", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("creates machine with dynamic slots as admin", async () => {
@@ -404,7 +397,7 @@ describe("machines, slots and inventory routes", () => {
     });
   });
 
-  test("records MongoDB logs for machine, slot and inventory changes", async () => {
+  test("records MySQL audit logs for machine, slot and inventory changes", async () => {
     const createLogs = await findModuleLogs("CREATE");
     const updateLogs = await findModuleLogs("UPDATE");
     const deleteLogs = await findModuleLogs("DELETE");

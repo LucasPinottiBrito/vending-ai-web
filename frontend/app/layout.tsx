@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import { AppHeader } from "@/components/layout/AppHeader";
+import { ApplicationFrame } from "@/components/layout/ApplicationFrame";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
@@ -34,10 +34,7 @@ export default function RootLayout({
     >
       <body className="min-h-full bg-background text-foreground">
         <ThemeProvider>
-          <div className="flex min-h-screen flex-col">
-            <AppHeader />
-            {children}
-          </div>
+          <ApplicationFrame>{children}</ApplicationFrame>
           <Toaster richColors position="top-right" />
         </ThemeProvider>
       </body>

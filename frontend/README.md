@@ -1,4 +1,4 @@
-> Escopo vigente: [especificação v2](../docs/especificacao-plataforma-v2.md). A reformulação visual ainda será implementada nas etapas 3–5.
+> Escopo vigente: [especificação v2](../docs/especificacao-plataforma-v2.md). Etapa 2 concluída: componentes de negócio organizados em features; a reformulação visual ainda será implementada nas etapas 3–5.
 
 # Frontend - Vending AI Web Platform
 
@@ -39,7 +39,7 @@ npm install
 npm run dev
 npm run lint
 npm run build
-npm run test:e2e -- tests/auth-frontend.spec.ts --browser=chromium
+npm run test:e2e -- --project=chromium
 npm start
 ```
 
@@ -108,7 +108,7 @@ Rotas implementadas:
 
 Componentes e bibliotecas principais:
 
-- `components/forms/AuthForms.tsx`: telas de login e registro.
+- `features/auth/AuthForms.tsx`: telas de login e registro.
 - `lib/auth.ts`: armazenamento, leitura, atualizacao e logout da sessao JWT.
 - `hooks/useAuth.ts`: hook de sessao com sincronizacao entre header, guards e paginas.
 - `components/layout/RouteGuard.tsx`: protecao de rotas privadas e admin.

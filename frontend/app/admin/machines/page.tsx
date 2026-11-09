@@ -1,4 +1,4 @@
-import { MachinesAdmin } from "@/components/admin/MachinesAdmin";
+import { MachinesAdmin } from "@/features/machines/admin/MachinesAdmin";
 
 export default function AdminMachinesPage() {
   return <MachinesAdmin />;

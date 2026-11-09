@@ -1,4 +1,4 @@
-import { PendingAdminPage } from "@/components/admin/PendingAdminPage";
+import { PendingAdminPage } from "@/features/admin/PendingAdminPage";
 
 export default function AdminEventsPage() {
   return (

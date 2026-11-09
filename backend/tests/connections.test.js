@@ -1,10 +1,8 @@
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
+const mysql = require("../src/shared/config/mysql");
 
 describe("database connections", () => {
   afterAll(async () => {
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("MySQL connection executes SELECT 1", async () => {
@@ -13,9 +11,9 @@ describe("database connections", () => {
     expect(rows).toEqual([{ ok: 1 }]);
   });
 
-  test("MongoDB connection executes ping", async () => {
-    const db = await mongodb.getMongoDb();
-    const result = await db.admin().ping();
+  test("MySQL audit table is available", async () => {
+    const [rows] = await mysql.query("SELECT COUNT(*) AS total FROM audit_logs");
+    const result = { ok: rows[0].total >= 0 ? 1 : 0 };
 
     expect(result).toMatchObject({ ok: 1 });
   });

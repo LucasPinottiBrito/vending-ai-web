@@ -12,7 +12,7 @@ function walk(directory) {
 }
 const relative = (file) => path.relative(root, file).replaceAll("\\", "/");
 const apiRoutes = [];
-for (const file of walk(path.join(root, "backend/src/routes"))) {
+for (const file of walk(path.join(root, "backend/src/modules")).filter(file => file.endsWith('Routes.js'))) {
   const source = fs.readFileSync(file, "utf8");
   for (const match of source.matchAll(/this\.router\.(get|post|put|patch|delete)\(\s*["']([^"']+)["']\s*,([\s\S]*?)\);/g)) {
     const [, method, route, handlers] = match;
@@ -33,11 +33,11 @@ for (const file of walk(path.join(root, "frontend"))) {
   if (endpoints.length) apiConsumers.push({ source: relative(file), endpoints });
 }
 const inventory = {
-  scope: "Stage 1: current routes before module and storage migration. Extracted from source; not a runtime availability claim.",
+  scope: "Stage 2: modules and feature owners. Extracted from source; not a runtime availability claim.",
   apiMounts: ["/api", "/"], apiRoutes, frontendRoutes, apiConsumers,
   backendTests: walk(path.join(root, "backend/tests")).filter((f) => f.endsWith('.test.js')).map(relative),
 };
-const output = path.join(root, "docs/etapa1/inventario.json");
+const output = path.join(root, "docs/etapa2/inventario.json");
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, JSON.stringify(inventory, null, 2) + "\n");
 console.log(`${apiRoutes.length} API routes; ${frontendRoutes.length} frontend routes; ${apiConsumers.length} frontend consumers.`);

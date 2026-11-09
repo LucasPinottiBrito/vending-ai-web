@@ -2,15 +2,15 @@
 
 Plataforma de compra e operação de vending machines, com Next.js/React, API Express e integração ESP32-S3 por MQTT.
 
-O escopo foi revisado para simplificar a aplicação e reformular o frontend. Leia a [especificação v2](docs/especificacao-plataforma-v2.md) e o [plano em etapas](docs/plano-reformulacao.md). O redesign e o pagamento externo ainda são entregas futuras.
+O escopo foi revisado para simplificar a aplicação e reformular o frontend. Leia a [especificação v2](docs/especificacao-plataforma-v2.md) e o [plano em etapas](docs/plano-reformulacao.md). As etapas 1–3 estão concluídas. A [etapa 3](docs/etapa3/validacao.md) entrega o sistema visual e a navegação por perfil, com catálogo e painel como primeiras telas. As jornadas completas e o pagamento externo continuam nas próximas etapas.
 
 ## Estado atual
 
-- Quatro serviços: frontend, backend, MySQL e MongoDB para logs.
+- Três serviços: frontend, backend e MySQL, incluindo auditoria estruturada.
 - JWT, catálogo por máquina/QR Code, carteira, recarga mockada, checkout, histórico, estoque e eventos MQTT.
 - Administração de produtos, máquinas, slots, estoque e usuários; consultas de vendas/pagamentos; importação/exportação JSON, XML de logs, PDF e gráfico mensal.
 - A ausência de heartbeat bloqueia a compra. A disponibilidade não é simulada na interface.
-- O destino da etapa 2 é ter três serviços, com logs no MySQL; MongoDB permanece necessário até a migração ser concluída.
+- Backend em módulos por funcionalidade; frontend em features. MongoDB foi desligado após migração e verificação, com volume e backups preservados para reversão.
 
 ## Executar
 
@@ -25,7 +25,7 @@ O Compose usa backend/.env.example e frontend/.env.example; arquivos .env locais
 
 - [Frontend](http://localhost:3000)
 - [Saúde da API](http://localhost:4000/api/health)
-- MySQL: localhost:3306; MongoDB: localhost:27017.
+- MySQL: localhost:3306. O runtime não usa a porta 27017.
 
 Contas somente de demonstração local: admin@example.com / Admin@123 e cliente@example.com / Cliente@123. Pagamentos atuais são simulados.
 
@@ -50,7 +50,7 @@ Playwright usa Chrome instalado e os serviços já ativos. Testes usam bancos lo
 
 - [Produto](PRODUCT.md) e [orientações de desenvolvimento](AGENTS.md).
 - [Especificação vigente](docs/especificacao-plataforma-v2.md) e [plano](docs/plano-reformulacao.md).
-- [Validação da etapa 1](docs/etapa1/validacao.md), [inventário](docs/etapa1/inventario.json) e [recuperação](docs/usage/backup-restauracao.md).
+- [Validação da etapa 2](docs/etapa2/validacao.md), [inventário atual](docs/etapa2/inventario.json), [migração/reversão](docs/usage/audit-migration.md) e [validação anterior](docs/etapa1/validacao.md).
 - [API](docs/api/index.md), [frontend](frontend/README.md), [testes](docs/usage/testing.md) e [Docker](docs/usage/docker.md).
 - [Especificação v1.0 histórica](docs/especificacao_plataforma_web_vending_machine_v1_0.md).
 

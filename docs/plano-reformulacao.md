@@ -1,6 +1,6 @@
 # Plano de simplificação e reformulação da plataforma
 
-Status: etapa 1 concluída; etapas 2–7 planejadas. Evidências em [docs/etapa1/validacao.md](etapa1/validacao.md). A aplicação ainda usa quatro serviços; a migração de arquitetura não foi iniciada.
+Status: etapas 1–3 concluídas; etapas 4–7 planejadas. O runtime tem três serviços. Evidências: [etapa 1](etapa1/validacao.md), [etapa 2](etapa2/validacao.md) e [etapa 3](etapa3/validacao.md). Os diagnósticos e descrições abaixo registram a sequência da reformulação.
 
 ## Direção e decisões
 
@@ -46,6 +46,8 @@ Remover MongoDB do Compose somente depois de validar a migração e desativar se
 **Concluída quando:** os três serviços sobem, dados e logs permanecem consultáveis, testes dos módulos migrados passam e existe um procedimento de reversão sem apagar dados.
 
 ### 3. Definir o novo sistema visual e corrigir a navegação
+
+Concluída em 8 de novembro de 2026. [Entrega e evidências](etapa3/validacao.md).
 
 Direção proposta: interface de autoatendimento clara, contemporânea e prioritariamente móvel, com tipografia totalmente sem serifa, fotos de produtos e disponibilidade real como elementos principais. Validar a direção em uma tela de catálogo e uma tela administrativa antes de expandir para todas as páginas.
 

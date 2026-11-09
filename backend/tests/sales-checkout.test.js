@@ -1,8 +1,8 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
 
 const runId = Date.now();
 const userEmail = `sale.user.${runId}@example.com`;
@@ -53,9 +53,7 @@ async function cleanup() {
   if (productIds.length > 0) {
     await mysql.query("DELETE FROM products WHERE id IN (?)", [productIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { username: userEmail },
       { "after.slug": { $regex: `^${slugPrefix}` } },
@@ -203,15 +201,10 @@ async function getRefunds(userId, saleId) {
 }
 
 async function getCheckoutLogs() {
-  const db = await mongodb.getMongoDb();
-  return db
-    .collection("logs")
-    .find({
+  return audit.findLogs({
       username: userEmail,
       table: { $in: ["sales", "sale_items", "wallets", "wallet_transactions", "inventory", "dispense_commands"] },
-    })
-    .sort({ timestamp: 1 })
-    .toArray();
+    }, { timestamp: 1 });
 }
 
 describe("sales checkout routes", () => {
@@ -227,7 +220,6 @@ describe("sales checkout routes", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("checks out one product with sufficient wallet balance", async () => {
@@ -475,6 +467,17 @@ describe("sales checkout routes", () => {
     expect(refunds[0].amount_cents).toBe(600);
   });
 
+  test("checks out physical channel 9 on the shared barrier", async () => {
+    const fixture = await createPhysicalMachineIncompatibleFixture({ suffix: "CH9" });
+    await mysql.query("UPDATE slots SET motor_id=9, sensor_column_id=1 WHERE id=?", [fixture.slot_id]);
+    await setWalletBalance(auth.user.id, 5000);
+    const response = await request(app).post("/api/sales/checkout")
+      .set("Authorization", `Bearer ${auth.token}`)
+      .send({ machine_id: 1, slot_id: fixture.slot_id, product_id: fixture.product_id })
+      .expect(201);
+    expect(response.body.data.dispense_command.motor_id).toBe(9);
+  });
+
   test("blocks checkout for physical machine slot unsupported by ESP before side effects", async () => {
     const fixture = await createPhysicalMachineIncompatibleFixture({
       suffix: "BADHW",
@@ -535,7 +538,7 @@ describe("sales checkout routes", () => {
     );
   });
 
-  test("records MongoDB logs for checkout side effects", async () => {
+  test("records MySQL audit logs for checkout side effects", async () => {
     const logs = await getCheckoutLogs();
 
     expect(logs.some((log) => log.event_type === "CREATE" && log.table === "sales")).toBe(true);

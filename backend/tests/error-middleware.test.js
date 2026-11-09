@@ -1,15 +1,13 @@
 const express = require("express");
 const request = require("supertest");
 
-const ApiError = require("../src/utils/ApiError");
-const errorMiddleware = require("../src/middlewares/error_middleware");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
+const ApiError = require("../src/shared/utils/ApiError");
+const errorMiddleware = require("../src/shared/middlewares/error_middleware");
+const mysql = require("../src/shared/config/mysql");
 
 describe("error_middleware", () => {
   afterAll(async () => {
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("returns standardized JSON for controlled errors", async () => {

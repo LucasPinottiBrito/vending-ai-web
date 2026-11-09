@@ -1,4 +1,4 @@
-import { SalesAdmin } from "@/components/admin/SalesAdmin";
+import { SalesAdmin } from "@/features/orders/admin/SalesAdmin";
 
 export default function AdminSalesPage() {
   return <SalesAdmin />;

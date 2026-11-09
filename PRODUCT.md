@@ -22,4 +22,4 @@ Hoje a compra usa carteira com recarga mockada. O destino proposto é pagamento 
 
 ## Limites desta fase
 
-A etapa 1 estabiliza código e documentação. Identidade visual, layout completo e navegação por perfil serão implementados nas etapas de design; a arquitetura por módulos e os logs no MySQL pertencem à etapa 2. Consulte docs/especificacao-plataforma-v2.md.
+As etapas 1 e 2 estão concluídas: sessão estabilizada, módulos organizados e auditoria no MySQL. A etapa 3 implementa a identidade compartilhada, layouts por área e navegação por perfil; catálogo de máquinas e painel validam a direção. Consulte DESIGN.md, docs/etapa3/validacao.md e docs/especificacao-plataforma-v2.md. O redesign completo das jornadas pertence às etapas 4–5, e o pagamento externo à etapa 6.

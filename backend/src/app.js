@@ -3,11 +3,11 @@ const path = require("node:path");
 const cors = require("cors");
 const express = require("express");
 
-const env = require("./config/env");
-const createMainRouter = require("./routes");
-const ApiError = require("./utils/ApiError");
-const errorMiddleware = require("./middlewares/error_middleware");
-const logMiddleware = require("./middlewares/log_middleware");
+const env = require("./shared/config/env");
+const createMainRouter = require("./modules/router");
+const ApiError = require("./shared/utils/ApiError");
+const errorMiddleware = require("./shared/middlewares/error_middleware");
+const logMiddleware = require("./shared/middlewares/log_middleware");
 
 const app = express();
 

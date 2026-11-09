@@ -1,3 +1,5 @@
+> Atualização da etapa 2: armazenamento migrado para audit_logs no MySQL. Rotas, filtros, formato XML e autorização continuam compatíveis; referências a MongoDB abaixo descrevem a implementação anterior.
+
 # Logs XML Export
 
 Exportacao administrativa dos logs armazenados no MongoDB em XML.

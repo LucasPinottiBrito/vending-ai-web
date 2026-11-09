@@ -1,0 +1,199 @@
+{
+  "stats": {
+    "startTime": "2026-11-09T02:20:17.599Z",
+    "duration": 52005.852000000006,
+    "expected": 17,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "frontend auth flow",
+      "file": "auth-frontend.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 9156
+        }
+      ]
+    },
+    {
+      "title": "visitor navigation, typography and keyboard at 1440px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2073
+        }
+      ]
+    },
+    {
+      "title": "visitor navigation, typography and keyboard at 360px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2370
+        }
+      ]
+    },
+    {
+      "title": "customer navigation, typography and keyboard at 1440px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2168
+        }
+      ]
+    },
+    {
+      "title": "customer navigation, typography and keyboard at 360px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2304
+        }
+      ]
+    },
+    {
+      "title": "admin navigation, typography and keyboard at 1440px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2041
+        }
+      ]
+    },
+    {
+      "title": "admin navigation, typography and keyboard at 360px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2378
+        }
+      ]
+    },
+    {
+      "title": "account and admin layouts preserve destinations on mobile",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2820
+        }
+      ]
+    },
+    {
+      "title": "machine availability, errors and empty results remain truthful",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1160
+        }
+      ]
+    },
+    {
+      "title": "QR, product and checkout URLs keep Comprar active at 1440px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2332
+        }
+      ]
+    },
+    {
+      "title": "QR, product and checkout URLs keep Comprar active at 360px",
+      "file": "design-system.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2018
+        }
+      ]
+    },
+    {
+      "title": "stored customer session survives hydration and full page navigation",
+      "file": "session.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2143
+        }
+      ]
+    },
+    {
+      "title": "logout and storage clearing synchronize across tabs",
+      "file": "session.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 8317
+        }
+      ]
+    },
+    {
+      "title": "invalid stored JSON is handled without crashing",
+      "file": "session.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 1220
+        }
+      ]
+    },
+    {
+      "title": "API protects admin data for visitors and customers and permits admins",
+      "file": "session.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 327
+        }
+      ]
+    },
+    {
+      "title": "admin filters and typed forms stay responsive without writing records",
+      "file": "session.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 2449
+        }
+      ]
+    },
+    {
+      "title": "audit screen and XML export work after the storage migration",
+      "file": "session.spec.ts",
+      "passed": true,
+      "results": [
+        {
+          "status": "passed",
+          "duration_ms": 3379
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "results": [
+    {
+      "area": "catalogo",
+      "width": 1440,
+      "font": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "headingFont": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "overflow": false
+    },
+    {
+      "area": "catalogo",
+      "width": 360,
+      "font": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "headingFont": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "overflow": false
+    },
+    {
+      "area": "admin",
+      "width": 1440,
+      "font": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "headingFont": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "overflow": false
+    },
+    {
+      "area": "admin",
+      "width": 360,
+      "font": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "headingFont": "Geist, \"Geist Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "overflow": false
+    },
+    {
+      "area": "admin",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "area": "admin",
+      "width": 1024,
+      "overflow": false
+    }
+  ],
+  "errors": []
+}

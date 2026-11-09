@@ -1,0 +1,93 @@
+{
+  "stage": 2,
+  "runtime": [
+    "frontend",
+    "backend",
+    "mysql"
+  ],
+  "legacyMongoVolumePreserved": "web-platform_mongo_data",
+  "initialBackupRestore": {
+    "mysqlTables": 12,
+    "mongoDocuments": 994,
+    "mongoIndexes": 5
+  },
+  "migration": {
+    "sourceCount": 1483,
+    "targetCount": 1483,
+    "verified": 1483,
+    "inserted": 1483,
+    "verification": "Every legacy BSON document and API payload verified; restart is idempotent"
+  },
+  "retry": {
+    "sourceCount": 1483,
+    "targetCount": 1483,
+    "verified": 1483,
+    "inserted": 0,
+    "verification": "Every legacy BSON document and API payload verified; restart is idempotent"
+  },
+  "recovery": {
+    "sourceCount": 1842,
+    "verified": 1842,
+    "destinationCount": 1842
+  },
+  "forwardAfterRecovery": {
+    "sourceCount": 1842,
+    "targetCount": 1842,
+    "verified": 1842,
+    "inserted": 0,
+    "runtimeVerified": 359,
+    "verification": "Every legacy BSON document and API payload verified; restart is idempotent"
+  },
+  "businessTablesUnchanged": true,
+  "backendTests": {
+    "suites": 15,
+    "passed": 99
+  },
+  "frontend": {
+    "build": "passed",
+    "typecheck": "passed",
+    "lintErrors": 0,
+    "lintWarnings": 0
+  },
+  "browser": [
+    {
+      "test": "frontend auth flow",
+      "status": "passed"
+    },
+    {
+      "test": "stored customer session survives hydration and full page navigation",
+      "status": "passed"
+    },
+    {
+      "test": "logout and storage clearing synchronize across tabs",
+      "status": "passed"
+    },
+    {
+      "test": "invalid stored JSON is handled without crashing",
+      "status": "passed"
+    },
+    {
+      "test": "API protects admin data for visitors and customers and permits admins",
+      "status": "passed"
+    },
+    {
+      "test": "admin filters and typed forms stay responsive without writing records",
+      "status": "passed"
+    },
+    {
+      "test": "audit screen and XML export work after the storage migration",
+      "status": "passed"
+    }
+  ],
+  "structure": {
+    "movedFiles": 153,
+    "removedFiles": 6,
+    "removedStubMethods": 52
+  },
+  "routes": {
+    "api": 47,
+    "pages": 27,
+    "consumers": 23,
+    "preserved": true
+  }
+}

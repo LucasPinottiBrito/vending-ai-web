@@ -1,4 +1,4 @@
-import { PurchaseStatusClient } from "@/components/account/PurchaseStatusClient";
+import { PurchaseStatusClient } from "@/features/orders/PurchaseStatusClient";
 
 export default async function PurchaseDetailPage({
   params,

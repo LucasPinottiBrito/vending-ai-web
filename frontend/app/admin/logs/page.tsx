@@ -1,4 +1,4 @@
-import { LogsAdmin } from "@/components/admin/LogsAdmin";
+import { LogsAdmin } from "@/features/audit/LogsAdmin";
 
 export default function AdminLogsPage() {
   return <LogsAdmin />;

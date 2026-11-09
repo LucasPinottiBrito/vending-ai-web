@@ -1,8 +1,8 @@
-import { AdminPreview } from "@/components/marketing/AdminPreview";
-import { FeatureCards } from "@/components/marketing/FeatureCards";
-import { FinalCTA } from "@/components/marketing/FinalCTA";
-import { HeroSection } from "@/components/marketing/HeroSection";
-import { HowItWorks } from "@/components/marketing/HowItWorks";
+import { AdminPreview } from "@/features/marketing/AdminPreview";
+import { FeatureCards } from "@/features/marketing/FeatureCards";
+import { FinalCTA } from "@/features/marketing/FinalCTA";
+import { HeroSection } from "@/features/marketing/HeroSection";
+import { HowItWorks } from "@/features/marketing/HowItWorks";
 
 export default function Home() {
   return (

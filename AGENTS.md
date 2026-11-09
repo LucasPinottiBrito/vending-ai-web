@@ -6,11 +6,11 @@ O usuário autorizou rever a arquitetura e os requisitos acadêmicos em 2 de nov
 
 ## Estado atual e destino
 
-- Atual: Next.js/React, API Express, MySQL, MongoDB para logs, JWT, carteira e pagamentos mockados; MQTT externo.
-- Destino da etapa 2: três serviços locais (frontend, backend e MySQL), auditoria no MySQL e módulos por funcionalidade. Não remover MongoDB antes de migrar/verificar os logs e manter uma reversão.
-- Controllers finos, validação de entrada, serviços para regras de negócio e repositórios para persistência. Classes abstratas IDAO/IService/IController deixam de ser obrigação; não é necessário removê-las nesta etapa.
-- Não adicionar microsserviços, outro banco, fila ou broker local sem necessidade demonstrada.
-- Frontend: app para rotas/layouts, features para funcionalidades, components/ui para primitivas e lib para integração compartilhada; reorganização física pertence à etapa 2.
+- Atual (etapas 1–3 concluídas): Next.js/React, API Express e MySQL para negócio e auditoria; JWT, carteira e pagamentos mockados; MQTT externo. São três serviços locais. A fundação visual e a navegação por perfil estão prontas; as jornadas completas serão reformuladas nas etapas 4–5.
+- Backend em src/modules por funcionalidade e src/shared para infraestrutura. Frontend em features, app, components/ui, components/layout e lib. Consulte docs/etapa2/validacao.md e o inventário atual.
+- Controllers finos, validação de entrada, serviços para regras de negócio e DAOs/repositórios para persistência. As interfaces abstratas e seus métodos sem uso foram removidos; não recriar contratos CRUD artificiais.
+- Não adicionar microsserviços, outro banco, fila ou broker local sem necessidade demonstrada. MongoDB só está disponível no Compose legado para migração/reversão, com volume preservado; não é dependência do runtime.
+- Preservar a divisão frontend atual por features. Layout, feedback e primitivas compartilhadas ficam em components. A etapa 3 estabelece identidade visual, layouts por área e navegação por perfil; seguir DESIGN.md e docs/etapa3/validacao.md nas jornadas das etapas 4–5. Não recriar navegação de conta dentro de cada feature: ela pertence a app/account/layout.tsx.
 
 ## Produto e invariantes
 
@@ -27,6 +27,8 @@ O usuário autorizou rever a arquitetura e os requisitos acadêmicos em 2 de nov
 ## Trabalho e verificação
 
 - Backups locais e dependências auxiliares ficam em backups/ e .local/ na raiz, ignorados pelo Git. Não publicar dumps, sessões ou .env.
+- Logs novos usam audit_logs no MySQL; preservar o contrato JSON/XML e os identificadores _id. A montagem do envelope CRUD é centralizada em LogService.recordCrud. A cópia BSON importada e seu hash não devem ser alterados.
+- AUDIT_RETENTION_DAYS controla a expiração de REQUEST_ACCESS gerado pelo runtime (padrão 90 dias, lotes de 500 por hora; 0 desativa). Não aplicar retenção ao histórico importado nem aos eventos de negócio.
 - Antes de migrar dados, criar backup e comprovar restauração em destino isolado. Nunca executar down -v ou apagar volumes da aplicação como parte de validação.
 - Não renomear rotas/arquivos em massa nem eliminar recursos como limpeza incidental.
 - Não suprimir regras de lint para obter aprovação. Verificar lint, TypeScript, build e os testes relevantes; alterações de sessão exigem teste de recarga autenticada e sincronização entre abas.

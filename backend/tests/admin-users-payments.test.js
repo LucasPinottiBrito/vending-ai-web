@@ -1,9 +1,9 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
-const { hashPassword } = require("../src/utils/password");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
+const { hashPassword } = require("../src/shared/utils/password");
 
 const runId = Date.now();
 const adminEmail = `admin.panel.${runId}@example.com`;
@@ -42,9 +42,7 @@ async function cleanup() {
     await mysql.query("DELETE FROM wallets WHERE user_id IN (?)", [userIds]);
     await mysql.query("DELETE FROM users WHERE id IN (?)", [userIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     username: { $in: [adminEmail, userEmail] },
   });
 }
@@ -70,7 +68,6 @@ describe("admin users and payments routes", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("blocks admin user and payment listings for non-admin users", async () => {

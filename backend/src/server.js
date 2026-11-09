@@ -1,14 +1,13 @@
 const app = require("./app");
-const env = require("./config/env");
-const mysql = require("./config/mysql");
-const mongodb = require("./config/mongodb");
-const MqttService = require("./services/MqttService");
-const MachineEventService = require("./services/MachineEventService");
+const env = require("./shared/config/env");
+const mysql = require("./shared/config/mysql");
+const { ensureAuditSchema, pruneAccessLogs } = require("./modules/audit/storage");
+const MqttService = require("./modules/machines/MqttService");
+const MachineEventService = require("./modules/machines/MachineEventService");
 
 async function bootstrap() {
   await mysql.testConnection();
-  await mongodb.testConnection();
-  await mongodb.ensureLogIndexes();
+  await ensureAuditSchema();
 
   const mqttService = new MqttService();
   const machineEventService = new MachineEventService();
@@ -21,6 +20,13 @@ async function bootstrap() {
   }, 15 * 1000);
   offlineInterval.unref?.();
 
+  const retentionInterval = setInterval(() => {
+    pruneAccessLogs(env.auditRetentionDays).catch((error) => {
+      console.error("[audit-retention]", error.message);
+    });
+  }, 60 * 60 * 1000);
+  retentionInterval.unref?.();
+
   app.listen(env.port, "0.0.0.0", () => {
     console.log(`Backend listening on port ${env.port}`);
   });
@@ -29,6 +35,5 @@ async function bootstrap() {
 bootstrap().catch(async (error) => {
   console.error("Failed to start backend", error);
   await mysql.closePool().catch(() => {});
-  await mongodb.closeMongoConnection().catch(() => {});
   process.exit(1);
 });

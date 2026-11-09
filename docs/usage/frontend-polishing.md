@@ -4,4 +4,4 @@ O frontend atual oferece home, seleção de máquinas, catálogo, detalhe, check
 
 O antigo modo de demonstração que apresentava máquinas offline como online não corresponde ao código atual. Sem heartbeat válido a interface deve mostrar indisponibilidade e o backend recusa a compra.
 
-O redesign integral ainda será feito nas etapas 3–5 do plano. A etapa 1 estabiliza a sessão e o lint. Para o escopo vigente, consulte ../especificacao-plataforma-v2.md; para as evidências, ../etapa1/validacao.md.
+O redesign integral ainda será feito nas etapas 3–5 do plano. As etapas 1 e 2 estabilizaram a sessão, o lint e a organização por features. Para o escopo vigente, consulte ../especificacao-plataforma-v2.md; para as evidências, ../etapa1/validacao.md.

@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+  source VARCHAR(16) NOT NULL DEFAULT 'runtime',
+  timestamp DATETIME(3) NOT NULL,
+  event_type VARCHAR(64) COLLATE utf8mb4_bin NOT NULL,
+  user_id BIGINT NULL,
+  username VARCHAR(320) COLLATE utf8mb4_bin NULL,
+  endpoint TEXT COLLATE utf8mb4_bin NULL,
+  status_code INT NULL,
+  payload JSON NOT NULL,
+  legacy_document JSON NULL,
+  legacy_sha256 CHAR(64) CHARACTER SET ascii NULL,
+  created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  INDEX idx_audit_timestamp (timestamp, id),
+  INDEX idx_audit_event_time (event_type, timestamp),
+  INDEX idx_audit_user_time (user_id, timestamp),
+  INDEX idx_audit_username_time (username, timestamp),
+  INDEX idx_audit_endpoint_time (endpoint(191), timestamp),
+  INDEX idx_audit_retention (source, event_type, timestamp)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

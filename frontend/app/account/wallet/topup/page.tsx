@@ -1,4 +1,4 @@
-import { TopupClient } from "@/components/account/TopupClient";
+import { TopupClient } from "@/features/payments/TopupClient";
 
 export default function TopupPage() {
   return <TopupClient />;

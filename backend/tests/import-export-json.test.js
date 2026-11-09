@@ -1,9 +1,9 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
-const { hashPassword } = require("../src/utils/password");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
+const { hashPassword } = require("../src/shared/utils/password");
 
 const runId = Date.now();
 const adminEmail = `import.admin.${runId}@example.com`;
@@ -94,9 +94,7 @@ async function cleanup() {
     await mysql.query("DELETE FROM wallets WHERE user_id IN (?)", [userIds]);
     await mysql.query("DELETE FROM users WHERE id IN (?)", [userIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { username: adminEmail },
       { username: userEmail },
@@ -115,14 +113,10 @@ function jsonFile(payload, filename = "import.json") {
 }
 
 async function countImportExportLogs() {
-  const db = await mongodb.getMongoDb();
-  return db
-    .collection("logs")
-    .find({
+  return audit.findLogs({
       username: adminEmail,
       event_type: { $in: ["IMPORT_JSON", "EXPORT_JSON"] },
-    })
-    .toArray();
+    });
 }
 
 describe("admin JSON import/export", () => {
@@ -162,7 +156,6 @@ describe("admin JSON import/export", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("exports products as readable JSON for admin", async () => {
@@ -322,7 +315,7 @@ describe("admin JSON import/export", () => {
     expect(response.body.success).toBe(false);
   });
 
-  test("records import and export logs in MongoDB", async () => {
+  test("records import and export logs in MySQL audit", async () => {
     const logs = await countImportExportLogs();
 
     expect(logs.some((log) => log.event_type === "EXPORT_JSON" && log.details.entity === "products")).toBe(true);

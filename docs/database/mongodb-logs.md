@@ -1,3 +1,5 @@
+> Material histórico da versão anterior. A auditoria atual usa MySQL; MongoDB é mantido somente como fonte de migração/reversão. Consulte a documentação atual em docs/usage/audit-migration.md, a partir de web-platform.
+
 # MongoDB Logs
 
 MongoDB e o banco NoSQL do projeto e deve ser usado exclusivamente para logs. Dados principais da plataforma, como usuarios, produtos, maquinas, estoque, vendas, pagamentos e comandos de dispensa, pertencem ao MySQL.

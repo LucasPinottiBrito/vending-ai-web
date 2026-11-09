@@ -1,0 +1,725 @@
+{
+  "scope": "Stage 2: modules and feature owners. Extracted from source; not a runtime availability claim.",
+  "apiMounts": [
+    "/api",
+    "/"
+  ],
+  "apiRoutes": [
+    {
+      "method": "GET",
+      "path": "/api/admin/charts/sales-by-month",
+      "compatibilityAlias": "/admin/charts/sales-by-month",
+      "source": "backend/src/modules/admin/ChartRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/dashboard/summary",
+      "compatibilityAlias": "/admin/dashboard/summary",
+      "source": "backend/src/modules/admin/DashboardRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/export/json",
+      "compatibilityAlias": "/admin/export/json",
+      "source": "backend/src/modules/admin/ImportExportRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/admin/import/json",
+      "compatibilityAlias": "/admin/import/json",
+      "source": "backend/src/modules/admin/ImportExportRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/reports/sales",
+      "compatibilityAlias": "/admin/reports/sales",
+      "source": "backend/src/modules/admin/ReportRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/reports/purchase-history",
+      "compatibilityAlias": "/admin/reports/purchase-history",
+      "source": "backend/src/modules/admin/ReportRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/logs",
+      "compatibilityAlias": "/admin/logs",
+      "source": "backend/src/modules/audit/LogRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/logs/export/xml",
+      "compatibilityAlias": "/admin/logs/export/xml",
+      "source": "backend/src/modules/audit/LogRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/register",
+      "compatibilityAlias": "/auth/register",
+      "source": "backend/src/modules/auth/AuthRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "compatibilityAlias": "/auth/login",
+      "source": "backend/src/modules/auth/AuthRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "compatibilityAlias": "/auth/me",
+      "source": "backend/src/modules/auth/AuthRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "compatibilityAlias": "/auth/logout",
+      "source": "backend/src/modules/auth/AuthRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/users",
+      "compatibilityAlias": "/admin/users",
+      "source": "backend/src/modules/auth/UserRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "compatibilityAlias": "/products",
+      "source": "backend/src/modules/catalog/ProductRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "GET",
+      "path": "/api/products/:id",
+      "compatibilityAlias": "/products/:id",
+      "source": "backend/src/modules/catalog/ProductRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "POST",
+      "path": "/api/products",
+      "compatibilityAlias": "/products",
+      "source": "backend/src/modules/catalog/ProductRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/products/:id",
+      "compatibilityAlias": "/products/:id",
+      "source": "backend/src/modules/catalog/ProductRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/products/:id",
+      "compatibilityAlias": "/products/:id",
+      "source": "backend/src/modules/catalog/ProductRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/products/:id/image",
+      "compatibilityAlias": "/products/:id/image",
+      "source": "backend/src/modules/catalog/ProductRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "compatibilityAlias": "/health",
+      "source": "backend/src/modules/health/HealthRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "compatibilityAlias": "/inventory",
+      "source": "backend/src/modules/machines/InventoryRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/machines/:machineId/inventory",
+      "compatibilityAlias": "/machines/:machineId/inventory",
+      "source": "backend/src/modules/machines/InventoryRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/:id",
+      "compatibilityAlias": "/inventory/:id",
+      "source": "backend/src/modules/machines/InventoryRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "compatibilityAlias": "/inventory",
+      "source": "backend/src/modules/machines/InventoryRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/inventory/:id",
+      "compatibilityAlias": "/inventory/:id",
+      "source": "backend/src/modules/machines/InventoryRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/:id/adjust",
+      "compatibilityAlias": "/inventory/:id/adjust",
+      "source": "backend/src/modules/machines/InventoryRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/machines",
+      "compatibilityAlias": "/machines",
+      "source": "backend/src/modules/machines/MachineRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "GET",
+      "path": "/api/machines/slug/:slug/catalog",
+      "compatibilityAlias": "/machines/slug/:slug/catalog",
+      "source": "backend/src/modules/machines/MachineRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "GET",
+      "path": "/api/machines/slug/:slug",
+      "compatibilityAlias": "/machines/slug/:slug",
+      "source": "backend/src/modules/machines/MachineRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "GET",
+      "path": "/api/machines/:id",
+      "compatibilityAlias": "/machines/:id",
+      "source": "backend/src/modules/machines/MachineRoutes.js",
+      "access": "PUBLIC"
+    },
+    {
+      "method": "POST",
+      "path": "/api/machines",
+      "compatibilityAlias": "/machines",
+      "source": "backend/src/modules/machines/MachineRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/machines/:id",
+      "compatibilityAlias": "/machines/:id",
+      "source": "backend/src/modules/machines/MachineRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/machines/:id",
+      "compatibilityAlias": "/machines/:id",
+      "source": "backend/src/modules/machines/MachineRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/machines/:machineId/slots",
+      "compatibilityAlias": "/machines/:machineId/slots",
+      "source": "backend/src/modules/machines/SlotRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/machines/:machineId/slots",
+      "compatibilityAlias": "/machines/:machineId/slots",
+      "source": "backend/src/modules/machines/SlotRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/slots/:id",
+      "compatibilityAlias": "/slots/:id",
+      "source": "backend/src/modules/machines/SlotRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/slots/:id",
+      "compatibilityAlias": "/slots/:id",
+      "source": "backend/src/modules/machines/SlotRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/checkout",
+      "compatibilityAlias": "/sales/checkout",
+      "source": "backend/src/modules/orders/SaleRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales",
+      "compatibilityAlias": "/sales",
+      "source": "backend/src/modules/orders/SaleRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/:id",
+      "compatibilityAlias": "/sales/:id",
+      "source": "backend/src/modules/orders/SaleRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/users/me/purchases",
+      "compatibilityAlias": "/users/me/purchases",
+      "source": "backend/src/modules/orders/SaleRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/admin/payments",
+      "compatibilityAlias": "/admin/payments",
+      "source": "backend/src/modules/payments/PaymentRoutes.js",
+      "access": "ADMIN"
+    },
+    {
+      "method": "GET",
+      "path": "/api/payments/:id",
+      "compatibilityAlias": "/payments/:id",
+      "source": "backend/src/modules/payments/PaymentRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/payments/:id/confirm-mock",
+      "compatibilityAlias": "/payments/:id/confirm-mock",
+      "source": "backend/src/modules/payments/PaymentRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/wallet/balance",
+      "compatibilityAlias": "/wallet/balance",
+      "source": "backend/src/modules/payments/WalletRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/wallet/transactions",
+      "compatibilityAlias": "/wallet/transactions",
+      "source": "backend/src/modules/payments/WalletRoutes.js",
+      "access": "AUTHENTICATED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/wallet/topup/mock",
+      "compatibilityAlias": "/wallet/topup/mock",
+      "source": "backend/src/modules/payments/WalletRoutes.js",
+      "access": "AUTHENTICATED"
+    }
+  ],
+  "frontendRoutes": [
+    {
+      "path": "/account",
+      "source": "frontend/app/account/page.tsx",
+      "imports": [
+        "@/features/account/AccountDashboard"
+      ]
+    },
+    {
+      "path": "/account/purchases",
+      "source": "frontend/app/account/purchases/page.tsx",
+      "imports": [
+        "@/features/orders/PurchasesClient"
+      ]
+    },
+    {
+      "path": "/account/purchases/[id]",
+      "source": "frontend/app/account/purchases/[id]/page.tsx",
+      "imports": [
+        "@/features/orders/PurchaseStatusClient"
+      ]
+    },
+    {
+      "path": "/account/wallet",
+      "source": "frontend/app/account/wallet/page.tsx",
+      "imports": [
+        "@/features/payments/WalletClient"
+      ]
+    },
+    {
+      "path": "/account/wallet/topup",
+      "source": "frontend/app/account/wallet/topup/page.tsx",
+      "imports": [
+        "@/features/payments/TopupClient"
+      ]
+    },
+    {
+      "path": "/admin/charts",
+      "source": "frontend/app/admin/charts/page.tsx",
+      "imports": [
+        "@/features/admin/charts/SalesByMonthChart"
+      ]
+    },
+    {
+      "path": "/admin/events",
+      "source": "frontend/app/admin/events/page.tsx",
+      "imports": [
+        "@/features/admin/PendingAdminPage"
+      ]
+    },
+    {
+      "path": "/admin/import-export",
+      "source": "frontend/app/admin/import-export/page.tsx",
+      "imports": [
+        "@/features/admin/ImportExportAdmin"
+      ]
+    },
+    {
+      "path": "/admin/inventory",
+      "source": "frontend/app/admin/inventory/page.tsx",
+      "imports": [
+        "@/features/machines/admin/InventoryAdmin"
+      ]
+    },
+    {
+      "path": "/admin/logs",
+      "source": "frontend/app/admin/logs/page.tsx",
+      "imports": [
+        "@/features/audit/LogsAdmin"
+      ]
+    },
+    {
+      "path": "/admin/machines",
+      "source": "frontend/app/admin/machines/page.tsx",
+      "imports": [
+        "@/features/machines/admin/MachinesAdmin"
+      ]
+    },
+    {
+      "path": "/admin/machines/[id]/slots",
+      "source": "frontend/app/admin/machines/[id]/slots/page.tsx",
+      "imports": [
+        "@/features/machines/admin/SlotsAdmin"
+      ]
+    },
+    {
+      "path": "/admin",
+      "source": "frontend/app/admin/page.tsx",
+      "imports": [
+        "@/features/admin/AdminDashboard"
+      ]
+    },
+    {
+      "path": "/admin/payments",
+      "source": "frontend/app/admin/payments/page.tsx",
+      "imports": [
+        "@/features/payments/admin/PaymentsAdmin"
+      ]
+    },
+    {
+      "path": "/admin/products",
+      "source": "frontend/app/admin/products/page.tsx",
+      "imports": [
+        "@/features/catalog/admin/ProductsAdmin"
+      ]
+    },
+    {
+      "path": "/admin/reports",
+      "source": "frontend/app/admin/reports/page.tsx",
+      "imports": [
+        "@/features/admin/ReportsAdmin"
+      ]
+    },
+    {
+      "path": "/admin/sales",
+      "source": "frontend/app/admin/sales/page.tsx",
+      "imports": [
+        "@/features/orders/admin/SalesAdmin"
+      ]
+    },
+    {
+      "path": "/admin/users",
+      "source": "frontend/app/admin/users/page.tsx",
+      "imports": [
+        "@/features/auth/admin/UsersAdmin"
+      ]
+    },
+    {
+      "path": "/catalogo",
+      "source": "frontend/app/catalogo/page.tsx",
+      "imports": [
+        "@/features/machines/MachineSelector"
+      ]
+    },
+    {
+      "path": "/login",
+      "source": "frontend/app/login/page.tsx",
+      "imports": [
+        "next/link",
+        "react",
+        "@/features/auth/AuthForms"
+      ]
+    },
+    {
+      "path": "/m/[slug]/checkout/[slotId]",
+      "source": "frontend/app/m/[slug]/checkout/[slotId]/page.tsx",
+      "imports": [
+        "@/features/orders/checkout/CheckoutClient",
+        "@/components/layout/PageHeader"
+      ]
+    },
+    {
+      "path": "/m/[slug]",
+      "source": "frontend/app/m/[slug]/page.tsx",
+      "imports": [
+        "@/features/catalog/CatalogClient",
+        "@/components/layout/PageHeader"
+      ]
+    },
+    {
+      "path": "/m/[slug]/product/[productId]",
+      "source": "frontend/app/m/[slug]/product/[productId]/page.tsx",
+      "imports": [
+        "@/features/catalog/ProductDetailClient",
+        "@/components/layout/PageHeader"
+      ]
+    },
+    {
+      "path": "/machine/[slug]",
+      "source": "frontend/app/machine/[slug]/page.tsx",
+      "imports": [
+        "next/navigation"
+      ]
+    },
+    {
+      "path": "/",
+      "source": "frontend/app/page.tsx",
+      "imports": [
+        "@/features/marketing/AdminPreview",
+        "@/features/marketing/FeatureCards",
+        "@/features/marketing/FinalCTA",
+        "@/features/marketing/HeroSection",
+        "@/features/marketing/HowItWorks"
+      ]
+    },
+    {
+      "path": "/purchase/[id]",
+      "source": "frontend/app/purchase/[id]/page.tsx",
+      "imports": [
+        "@/features/orders/PurchaseStatusClient"
+      ]
+    },
+    {
+      "path": "/register",
+      "source": "frontend/app/register/page.tsx",
+      "imports": [
+        "next/link",
+        "@/features/auth/AuthForms"
+      ]
+    }
+  ],
+  "apiConsumers": [
+    {
+      "source": "frontend/features/account/AccountDashboard.tsx",
+      "endpoints": [
+        "/api/wallet/balance"
+      ]
+    },
+    {
+      "source": "frontend/features/admin/AdminDashboard.tsx",
+      "endpoints": [
+        "/api/admin/dashboard/summary"
+      ]
+    },
+    {
+      "source": "frontend/features/admin/charts/SalesByMonthChart.tsx",
+      "endpoints": [
+        "/api/admin/charts/sales-by-month"
+      ]
+    },
+    {
+      "source": "frontend/features/admin/ImportExportAdmin.tsx",
+      "endpoints": [
+        "/api/admin/export/json",
+        "/api/admin/import/json"
+      ]
+    },
+    {
+      "source": "frontend/features/admin/ReportsAdmin.tsx",
+      "endpoints": [
+        "/api/machines",
+        "/api/admin/reports/sales?${queryParams.toString()}"
+      ]
+    },
+    {
+      "source": "frontend/features/audit/LogsAdmin.tsx",
+      "endpoints": [
+        "/api/admin/logs?${queryParams.toString()}",
+        "/api/admin/logs/export/xml"
+      ]
+    },
+    {
+      "source": "frontend/features/auth/admin/UsersAdmin.tsx",
+      "endpoints": [
+        "/api/admin/users"
+      ]
+    },
+    {
+      "source": "frontend/features/catalog/admin/ProductsAdmin.tsx",
+      "endpoints": [
+        "/api/products?${queryParams.toString()}",
+        "/api/products",
+        "/api/products/${editingProduct.id}",
+        "/api/products/${product.id}",
+        "/api/products/${id}",
+        "/api/products/${productId}/image"
+      ]
+    },
+    {
+      "source": "frontend/features/catalog/CatalogClient.tsx",
+      "endpoints": [
+        "/api/machines/slug/${slug}/catalog",
+        "/api/sales/checkout"
+      ]
+    },
+    {
+      "source": "frontend/features/catalog/ProductDetailClient.tsx",
+      "endpoints": [
+        "/api/machines/slug/${slug}/catalog"
+      ]
+    },
+    {
+      "source": "frontend/features/machines/admin/InventoryAdmin.tsx",
+      "endpoints": [
+        "/api/inventory?${queryParams.toString()}",
+        "/api/machines",
+        "/api/inventory",
+        "/api/inventory/${editingItem.id}",
+        "/api/inventory/${id}/adjust"
+      ]
+    },
+    {
+      "source": "frontend/features/machines/admin/InventoryForm.tsx",
+      "endpoints": [
+        "/api/machines",
+        "/api/products",
+        "/api/machines/${selectedMachineId}/slots"
+      ]
+    },
+    {
+      "source": "frontend/features/machines/admin/MachinesAdmin.tsx",
+      "endpoints": [
+        "/api/machines?${queryParams.toString()}",
+        "/api/machines",
+        "/api/machines/${editingMachine.id}",
+        "/api/machines/${id}"
+      ]
+    },
+    {
+      "source": "frontend/features/machines/admin/SlotsAdmin.tsx",
+      "endpoints": [
+        "/api/machines/${machineId}/slots",
+        "/api/machines/${machineId}",
+        "/api/slots/${editingSlot.id}",
+        "/api/slots/${id}"
+      ]
+    },
+    {
+      "source": "frontend/features/machines/MachineSelector.tsx",
+      "endpoints": [
+        "/api/machines"
+      ]
+    },
+    {
+      "source": "frontend/features/orders/admin/SalesAdmin.tsx",
+      "endpoints": [
+        "/api/admin/reports/sales?${queryParams.toString()}",
+        "/api/machines"
+      ]
+    },
+    {
+      "source": "frontend/features/orders/checkout/CheckoutClient.tsx",
+      "endpoints": [
+        "/api/machines/slug/${slug}/catalog",
+        "/api/wallet/balance",
+        "/api/sales/checkout"
+      ]
+    },
+    {
+      "source": "frontend/features/orders/PurchasesClient.tsx",
+      "endpoints": [
+        "/api/users/me/purchases?${queryParams.toString()}"
+      ]
+    },
+    {
+      "source": "frontend/features/orders/PurchaseStatusClient.tsx",
+      "endpoints": [
+        "/api/sales/${id}"
+      ]
+    },
+    {
+      "source": "frontend/features/payments/admin/PaymentsAdmin.tsx",
+      "endpoints": [
+        "/api/admin/payments"
+      ]
+    },
+    {
+      "source": "frontend/features/payments/TopupClient.tsx",
+      "endpoints": [
+        "/api/wallet/topup/mock",
+        "/api/payments/${payment.id}/confirm-mock"
+      ]
+    },
+    {
+      "source": "frontend/features/payments/WalletClient.tsx",
+      "endpoints": [
+        "/api/wallet/balance",
+        "/api/wallet/transactions"
+      ]
+    },
+    {
+      "source": "frontend/lib/auth.ts",
+      "endpoints": [
+        "/api/auth/login",
+        "/api/auth/register",
+        "/api/auth/logout",
+        "/api/auth/me"
+      ]
+    }
+  ],
+  "backendTests": [
+    "backend/tests/admin-users-payments.test.js",
+    "backend/tests/audit-migration.test.js",
+    "backend/tests/auth.test.js",
+    "backend/tests/connections.test.js",
+    "backend/tests/error-middleware.test.js",
+    "backend/tests/health.test.js",
+    "backend/tests/import-export-json.test.js",
+    "backend/tests/logs-xml-export.test.js",
+    "backend/tests/machines-slots-inventory.test.js",
+    "backend/tests/middlewares.test.js",
+    "backend/tests/mqtt-events.test.js",
+    "backend/tests/products.test.js",
+    "backend/tests/reports-charts.test.js",
+    "backend/tests/sales-checkout.test.js",
+    "backend/tests/wallet-payments.test.js"
+  ]
+}

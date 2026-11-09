@@ -2,9 +2,13 @@
 
 Escopo revisado em 2 de novembro de 2026 por autorização do usuário. Substitui as obrigações de arquitetura da especificação v1.0. Este documento distingue explicitamente o runtime atual do destino planejado.
 
-## Matriz de transição
+## Estado atual
 
-| Área | Hoje | Decisão e etapa |
+Etapas 1 e 2 concluídas: três serviços locais, backend por módulos, frontend por features e auditoria no MySQL. MongoDB e seu driver não fazem parte do runtime; ferramentas de migração e reversão são opcionais. Consulte etapa2/validacao.md.
+
+## Matriz da transição, a partir da base anterior à etapa 2
+
+| Área | Base anterior | Decisão e etapa |
 | --- | --- | --- |
 | Frontend | Next.js/React e Tailwind | Manter; redesign integral nas etapas 3–5 |
 | API | Express com camadas por diretório | Manter Express; organizar por funcionalidade na etapa 2 |
@@ -24,7 +28,7 @@ Escopo revisado em 2 de novembro de 2026 por autorização do usuário. Substitu
 
 Visitante consulta catálogo por máquina/QR Code e autentica-se. Cliente consulta sua conta, saldo legado e compras, compra um item e acompanha sua retirada. Administrador gerencia máquinas, slots, produtos, imagens, estoque e usuários; consulta pedidos, pagamentos, eventos e auditoria; gera relatórios/exportações.
 
-As URLs públicas e de QR Code serão preservadas. O inventário em docs/etapa1/inventario.json registra rotas e consumidores antes da reorganização. Endpoints existentes respondem tanto sob /api quanto sem esse prefixo, por compatibilidade do roteador atual; novos clientes devem usar /api.
+As URLs públicas e de QR Code serão preservadas. O inventário em docs/etapa2/inventario.json registra as rotas e consumidores atuais; o inventário da etapa 1 preserva a base anterior. Endpoints existentes respondem tanto sob /api quanto sem esse prefixo, por compatibilidade do roteador atual; novos clientes devem usar /api.
 
 ## Invariantes de negócio
 
@@ -55,4 +59,4 @@ Essa integração não faz parte da etapa 1. A escolha de API/SDK, meios dispon�
 6. Pagamento e reembolso em sandbox integrados à dispensa simulada.
 7. Validação final em desktop/celular, documentação e conclusão da transição.
 
-Detalhes e critérios: plano-reformulacao.md. Evidências da etapa 1: etapa1/validacao.md. A especificação v1.0 e relatórios anteriores descrevem versões históricas; não devem ser interpretados como retrato do runtime atual.
+Detalhes e critérios: plano-reformulacao.md. Evidências: etapa1/validacao.md e etapa2/validacao.md. A especificação v1.0 e relatórios anteriores descrevem versões históricas; não devem ser interpretados como retrato do runtime atual.

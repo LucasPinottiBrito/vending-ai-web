@@ -4,10 +4,10 @@ const path = require("node:path");
 const request = require("supertest");
 
 const app = require("../src/app");
-const env = require("../src/config/env");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
-const { hashPassword } = require("../src/utils/password");
+const env = require("../src/shared/config/env");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
+const { hashPassword } = require("../src/shared/utils/password");
 
 const runId = Date.now();
 const adminEmail = `product.admin.${runId}@example.com`;
@@ -67,9 +67,7 @@ async function cleanup() {
     await mysql.query("DELETE FROM wallets WHERE user_id IN (?)", [userIds]);
     await mysql.query("DELETE FROM users WHERE id IN (?)", [userIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { "after.sku": { $regex: `^${skuPrefix}` } },
       { "before.sku": { $regex: `^${skuPrefix}` } },
@@ -80,18 +78,14 @@ async function cleanup() {
 }
 
 async function findProductLogs(eventType) {
-  const db = await mongodb.getMongoDb();
-  return db
-    .collection("logs")
-    .find({
+  return audit.findLogs({
       event_type: eventType,
       table: "products",
       $or: [
         { "after.sku": { $regex: `^${skuPrefix}` } },
         { "before.sku": { $regex: `^${skuPrefix}` } },
       ],
-    })
-    .toArray();
+    });
 }
 
 describe("product CRUD routes", () => {
@@ -108,7 +102,6 @@ describe("product CRUD routes", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("creates product as admin", async () => {
@@ -252,7 +245,7 @@ describe("product CRUD routes", () => {
     });
   });
 
-  test("records MongoDB logs for create, update and delete", async () => {
+  test("records MySQL audit logs for create, update and delete", async () => {
     const createLogs = await findProductLogs("CREATE");
     const updateLogs = await findProductLogs("UPDATE");
     const deleteLogs = await findProductLogs("DELETE");

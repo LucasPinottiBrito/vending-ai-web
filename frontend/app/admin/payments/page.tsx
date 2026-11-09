@@ -1,4 +1,4 @@
-import { PaymentsAdmin } from "@/components/admin/PaymentsAdmin";
+import { PaymentsAdmin } from "@/features/payments/admin/PaymentsAdmin";
 
 export default function AdminPaymentsPage() {
   return <PaymentsAdmin />;

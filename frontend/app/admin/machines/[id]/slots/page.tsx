@@ -1,4 +1,4 @@
-import { SlotsAdmin } from "@/components/admin/SlotsAdmin";
+import { SlotsAdmin } from "@/features/machines/admin/SlotsAdmin";
 
 export default async function MachineSlotsPage({
   params,

@@ -1,4 +1,4 @@
-import { ProductDetailClient } from "@/components/catalog/ProductDetailClient";
+import { ProductDetailClient } from "@/features/catalog/ProductDetailClient";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 export default async function ProductPage({

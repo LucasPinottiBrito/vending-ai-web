@@ -1,4 +1,4 @@
-import { CatalogClient } from "@/components/catalog/CatalogClient";
+import { CatalogClient } from "@/features/catalog/CatalogClient";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 export default async function CatalogPage({

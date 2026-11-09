@@ -1,4 +1,4 @@
-import { CheckoutClient } from "@/components/catalog/CheckoutClient";
+import { CheckoutClient } from "@/features/orders/checkout/CheckoutClient";
 import { PageHeader } from "@/components/layout/PageHeader";
 
 export default async function CheckoutPage({

@@ -1,9 +1,9 @@
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
-const { hashPassword } = require("../src/utils/password");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
+const { hashPassword } = require("../src/shared/utils/password");
 
 const runId = Date.now();
 const adminEmail = `reports.admin.${runId}@example.com`;
@@ -118,9 +118,7 @@ async function cleanup() {
   if (productIds.length > 0) {
     await mysql.query("DELETE FROM products WHERE id IN (?)", [productIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { username: adminEmail },
       { username: userEmail },
@@ -131,14 +129,10 @@ async function cleanup() {
 }
 
 async function reportLogs() {
-  const db = await mongodb.getMongoDb();
-  return db
-    .collection("logs")
-    .find({
+  return audit.findLogs({
       username: adminEmail,
       event_type: { $in: ["GENERATE_PDF_REPORT", "GENERATE_CHART_DATA"] },
-    })
-    .toArray();
+    });
 }
 
 describe("admin reports and charts data endpoints", () => {
@@ -197,7 +191,6 @@ describe("admin reports and charts data endpoints", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("returns sales report by period with totals and generator", async () => {
@@ -339,7 +332,7 @@ describe("admin reports and charts data endpoints", () => {
     expect(response.body.data.report.summary.total_sold_cents).toBe(Number(rows[0].total_sold_cents));
   });
 
-  test("records report and chart logs in MongoDB", async () => {
+  test("records report and chart logs in MySQL audit", async () => {
     const logs = await reportLogs();
 
     expect(

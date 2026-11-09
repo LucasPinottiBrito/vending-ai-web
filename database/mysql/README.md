@@ -1,3 +1,5 @@
+> Desde a etapa 2, audit_logs complementa as 12 tabelas de negócio. Seu schema canônico fica em backend/src/modules/audit/schema.sql e é montado separadamente no init Docker; consulte docs/database/mysql-audit.md, a partir de web-platform.
+
 # MySQL Schema
 
 Este diretorio contem os scripts do banco relacional principal da plataforma.

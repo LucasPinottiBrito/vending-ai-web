@@ -3,12 +3,12 @@ const Joi = require("joi");
 const request = require("supertest");
 
 const app = require("../src/app");
-const mysql = require("../src/config/mysql");
-const mongodb = require("../src/config/mongodb");
-const ApiError = require("../src/utils/ApiError");
-const errorMiddleware = require("../src/middlewares/error_middleware");
-const logMiddleware = require("../src/middlewares/log_middleware");
-const validate = require("../src/middlewares/validation_middleware");
+const mysql = require("../src/shared/config/mysql");
+const audit = require("./helpers/audit");
+const ApiError = require("../src/shared/utils/ApiError");
+const errorMiddleware = require("../src/shared/middlewares/error_middleware");
+const logMiddleware = require("../src/shared/middlewares/log_middleware");
+const validate = require("../src/shared/middlewares/validation_middleware");
 
 const runId = Date.now();
 const middlewareEmail = `middleware.${runId}@example.com`;
@@ -18,10 +18,9 @@ function delay(ms) {
 }
 
 async function findLog(query, attempts = 10) {
-  const db = await mongodb.getMongoDb();
 
   for (let attempt = 0; attempt < attempts; attempt += 1) {
-    const log = await db.collection("logs").findOne(query, { sort: { timestamp: -1 } });
+    const log = await audit.findLog(query, { sort: { timestamp: -1 } });
     if (log) return log;
     await delay(50);
   }
@@ -38,9 +37,7 @@ async function cleanup() {
     await pool.query("DELETE FROM wallets WHERE user_id IN (?)", [userIds]);
     await pool.query("DELETE FROM users WHERE id IN (?)", [userIds]);
   }
-
-  const db = await mongodb.getMongoDb();
-  await db.collection("logs").deleteMany({
+  await audit.deleteLogs({
     $or: [
       { username: middlewareEmail },
       { user_agent: /^middleware-test-/ },
@@ -58,7 +55,6 @@ describe("mandatory middlewares", () => {
   afterAll(async () => {
     await cleanup();
     await mysql.closePool();
-    await mongodb.closeMongoConnection();
   });
 
   test("blocks private route without token", async () => {
@@ -118,7 +114,7 @@ describe("mandatory middlewares", () => {
     await mysql.query("UPDATE users SET is_active = 1 WHERE email = ?", [middlewareEmail]);
   });
 
-  test("records each request in MongoDB without password or full token", async () => {
+  test("records each request in MySQL audit without password or full token", async () => {
     const userAgent = `middleware-test-request-${runId}`;
 
     await request(app)
@@ -141,7 +137,7 @@ describe("mandatory middlewares", () => {
     expect(JSON.stringify(log)).not.toContain("password");
   });
 
-  test("records global errors in MongoDB and returns standardized JSON", async () => {
+  test("records global errors in MySQL audit and returns standardized JSON", async () => {
     const errorApp = express();
     const userAgent = `middleware-test-error-${runId}`;
 
