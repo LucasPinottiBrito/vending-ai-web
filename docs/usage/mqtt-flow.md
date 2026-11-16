@@ -45,6 +45,8 @@ Para a maquina fisica atual (`machine_id = 1`), apenas os pares `motor_id=1/sens
 
 O processamento e idempotente: repetir o mesmo sucesso nao baixa estoque duas vezes, e repetir a mesma falha nao estorna duas vezes.
 
+A primeira falha terminal também define `slots.is_enabled=0` para o slot do comando persistido, na mesma transação do estorno e do evento. A habilitação volta somente por edição manual de um ADMIN no painel de slots. Redelivery MQTT de uma falha já processada não desabilita novamente um módulo reativado. O firmware v0.3.3 não persiste bloqueios locais e não exige `recover`.
+
 ## Rejeicoes da ESP32-S3
 
 A ESP pode publicar rejeicoes como:

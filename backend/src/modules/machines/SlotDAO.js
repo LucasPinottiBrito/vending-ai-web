@@ -17,8 +17,8 @@ class SlotDAO {
     return this.findById(result.insertId);
   }
 
-  async findById(id) {
-    const [rows] = await mysql.query(
+  async findById(id, connection = mysql) {
+    const [rows] = await connection.query(
       `SELECT id, machine_id, code, motor_id, sensor_column_id, is_enabled, created_at, updated_at
        FROM slots
        WHERE id = ?`,
@@ -77,9 +77,9 @@ class SlotDAO {
     return this.findById(id);
   }
 
-  async delete(id) {
-    await mysql.query("UPDATE slots SET is_enabled = 0 WHERE id = ?", [id]);
-    return this.findById(id);
+  async delete(id, connection = mysql) {
+    await connection.query("UPDATE slots SET is_enabled = 0 WHERE id = ?", [id]);
+    return this.findById(id, connection);
   }
 }
 

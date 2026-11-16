@@ -1,5 +1,6 @@
 const mysql = require("../../shared/config/mysql");
 const MachineDAO = require("./MachineDAO");
+const SlotDAO = require("./SlotDAO");
 const MachineEventDAO = require("./MachineEventDAO");
 const DispenseCommandDAO = require("../orders/DispenseCommandDAO");
 const SaleDAO = require("../orders/SaleDAO");
@@ -9,6 +10,7 @@ const WalletTransactionDAO = require("../payments/WalletTransactionDAO");
 const LogService = require("../audit/LogService");
 const ApiError = require("../../shared/utils/ApiError");
 const { normalizeMachine } = require("./MachineModel");
+const { normalizeSlot } = require("./SlotModel");
 const { normalizeMachineEvent } = require("./MachineEventModel");
 const { normalizeDispenseCommand } = require("../orders/DispenseCommandModel");
 const { normalizeSale } = require("../orders/SaleModel");
@@ -60,6 +62,7 @@ class MachineEventService {
     walletDAO = new WalletDAO(),
     walletTransactionDAO = new WalletTransactionDAO(),
     logService = new LogService(),
+    slotDAO = new SlotDAO(),
   ) {
     this.machineEventDAO = machineEventDAO;
     this.machineDAO = machineDAO;
@@ -69,6 +72,7 @@ class MachineEventService {
     this.walletDAO = walletDAO;
     this.walletTransactionDAO = walletTransactionDAO;
     this.logService = logService;
+    this.slotDAO = slotDAO;
   }
 
   async create(data, context = {}) {
@@ -402,6 +406,9 @@ class MachineEventService {
         return { event, command: commandBefore, sale: saleBefore, idempotent: true };
       }
 
+      // Only the first processing disables the slot; duplicates must not undo an admin re-enable.
+      const slotBefore = normalizeSlot(await this.slotDAO.findById(commandBefore.slot_id, connection));
+      const slotAfter = normalizeSlot(await this.slotDAO.delete(commandBefore.slot_id, connection));
       const inventoryAfter =
         inventoryBefore.quantity_reserved > 0
           ? normalizeInventory(await this.inventoryDAO.releaseReserved(inventoryBefore.id, 1, connection))
@@ -442,6 +449,7 @@ class MachineEventService {
       await connection.commit();
 
       logs.push(
+        { eventType: "UPDATE", table: "slots", recordId: slotAfter.id, before: slotBefore, after: slotAfter },
         { eventType: "UPDATE", table: "inventory", recordId: inventoryAfter.id, before: inventoryBefore, after: inventoryAfter },
         { eventType: "UPDATE", table: "dispense_commands", recordId: commandAfter.id, before: commandBefore, after: commandAfter },
         { eventType: "UPDATE", table: "sales", recordId: failedSale.id, before: saleBefore, after: failedSale },

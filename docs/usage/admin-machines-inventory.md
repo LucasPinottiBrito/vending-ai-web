@@ -19,6 +19,8 @@ Cada máquina possui slots (espirais) que precisam ser mapeados para o hardware 
 - **Sensor Column ID**: Índice da coluna de sensores de queda.
 - **Habilitação**: Desative slots com problemas mecânicos sem precisar remover a máquina de operação.
 
+Uma falha de dispensação desabilita automaticamente o slot da venda (`is_enabled=0`), junto do estorno e do registro do evento. Novas compras ficam bloqueadas para esse módulo. Para reativar, abra **Editar Configurações**, marque **Habilitado** e salve como ADMIN após inspecionar o mecanismo. O motivo continua nos logs; não há campo novo na tela nem comando de recuperação na ESP. Heartbeats e eventos duplicados não alteram essa decisão manual.
+
 ## 3. Controle de Inventário (`/admin/inventory`)
 
 O inventário vincula produtos aos slots das máquinas e controla as quantidades.

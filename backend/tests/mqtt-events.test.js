@@ -190,6 +190,11 @@ async function getCommand(id) {
   return rows[0] || null;
 }
 
+async function getSlot(id) {
+  const [rows] = await mysql.query("SELECT * FROM slots WHERE id = ?", [id]);
+  return rows[0] || null;
+}
+
 async function getSale(id) {
   const [rows] = await mysql.query("SELECT * FROM sales WHERE id = ?", [id]);
   return rows[0] || null;
@@ -540,6 +545,7 @@ describe("MQTT integration and machine events", () => {
     expect(command.status).toBe("SUCCESS");
     expect(inventory.quantity_available).toBe(1);
     expect(inventory.quantity_reserved).toBe(0);
+    expect((await getSlot(fixture.slot.id)).is_enabled).toBe(1);
   });
 
   test("processes SENSOR_TRIGGERED as successful physical dispense", async () => {
@@ -604,6 +610,59 @@ describe("MQTT integration and machine events", () => {
     expect(wallet.balance_cents).toBeGreaterThanOrEqual(700);
     expect(refunds).toHaveLength(1);
     expect(refunds[0].amount_cents).toBe(800);
+  });
+
+  test("disables only the failed slot and allows manual admin re-enable without ESP recovery", async () => {
+    const fixture = await createCheckoutFixture({ suffix: "DISABLE", auth, adminToken });
+    const sibling = await request(app)
+      .post(`/api/machines/${fixture.machine.id}/slots`)
+      .set("Authorization", `Bearer ${adminToken}`)
+      .send({ code: "OTHER", motor_id: 2, sensor_column_id: 1 })
+      .expect(201);
+    const failure = {
+      type: "DISPENSE_FAILED", command_id: fixture.checkout.dispense_command.id,
+      machine_id: fixture.machine.id, sale_id: fixture.checkout.sale.id,
+      slot_id: sibling.body.data.slot.id, reason: "CHANNEL_UNAVAILABLE", test_run_id: runId,
+    };
+    // Slot selection comes from the persisted command, not an untrusted payload slot_id.
+    await eventService.processMqttMessage(`vending/${fixture.machine.id}/events`, JSON.stringify(failure));
+    expect((await getSlot(fixture.slot.id)).is_enabled).toBe(0);
+    expect((await getSlot(sibling.body.data.slot.id)).is_enabled).toBe(1);
+    const purchase = { machine_id: fixture.machine.id, slot_id: fixture.slot.id, product_id: fixture.product.id };
+    const denied = await request(app).post("/api/sales/checkout")
+      .set("Authorization", `Bearer ${auth.token}`).send(purchase).expect(409);
+    expect(denied.body.error.code).toBe("SLOT_NOT_AVAILABLE");
+    await eventService.processEvent({ event_type: "HEARTBEAT", machine_id: fixture.machine.id });
+    expect((await getSlot(fixture.slot.id)).is_enabled).toBe(0);
+    await request(app).put(`/api/slots/${fixture.slot.id}`)
+      .set("Authorization", `Bearer ${auth.token}`).send({ is_enabled: true }).expect(403);
+    await request(app).put(`/api/slots/${fixture.slot.id}`)
+      .set("Authorization", `Bearer ${adminToken}`).send({ is_enabled: true }).expect(200);
+    // MQTT redelivery of an old failure must not disable a module the admin already restored.
+    await eventService.processMqttMessage(`vending/${fixture.machine.id}/events`, JSON.stringify(failure));
+    expect((await getSlot(fixture.slot.id)).is_enabled).toBe(1);
+    expect(await getRefunds(auth.user.id, fixture.checkout.sale.id)).toHaveLength(1);
+    await request(app).post("/api/sales/checkout")
+      .set("Authorization", `Bearer ${auth.token}`)
+      .set("Idempotency-Key", `reenabled-${runId}`).send(purchase).expect(201);
+  });
+
+  test("rolls back slot disabling together with the failed event and refund", async () => {
+    const fixture = await createCheckoutFixture({ suffix: "FAILROLLBACK", auth, adminToken });
+    const eventWrite = jest.spyOn(eventService.machineEventDAO, "create")
+      .mockRejectedValueOnce(new Error("simulated event write failure"));
+    try {
+      await expect(eventService.processEvent({
+        event_type: "DISPENSE_FAILED", command_id: fixture.checkout.dispense_command.id,
+        machine_id: fixture.machine.id, reason: "PRODUCT_NOT_DETECTED",
+      })).rejects.toThrow("simulated event write failure");
+    } finally {
+      eventWrite.mockRestore();
+    }
+    expect((await getSlot(fixture.slot.id)).is_enabled).toBe(1);
+    expect((await getCommand(fixture.checkout.dispense_command.id)).status).toBe("PENDING");
+    expect((await getInventory(fixture.inventory.id)).quantity_reserved).toBe(1);
+    expect(await getRefunds(auth.user.id, fixture.checkout.sale.id)).toHaveLength(0);
   });
 
   test("processes ESP rejection event idempotently and refunds only once", async () => {
