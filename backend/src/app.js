@@ -20,7 +20,12 @@ app.use(
 app.use(express.json());
 app.use(
   "/uploads/products",
-  express.static(path.resolve(process.cwd(), env.uploadDir)),
+  express.static(path.resolve(process.cwd(), env.uploadDir), {
+    setHeaders(res) {
+      res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+    },
+  }),
 );
 
 app.use(logMiddleware);

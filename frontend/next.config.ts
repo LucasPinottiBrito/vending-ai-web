@@ -1,22 +1,21 @@
 import type { NextConfig } from "next";
 
+const backendUrl = (process.env.BACKEND_INTERNAL_URL || "http://127.0.0.1:4000")
+  .replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   output: "standalone",
-  images: {
-    remotePatterns: [
+  async rewrites() {
+    return [
       {
-        protocol: "http",
-        hostname: "localhost",
-        port: "4000",
-        pathname: "/uploads/products/**",
+        source: "/api/:path*",
+        destination: `${backendUrl}/api/:path*`,
       },
       {
-        protocol: "http",
-        hostname: "127.0.0.1",
-        port: "4000",
-        pathname: "/uploads/products/**",
+        source: "/uploads/products/:path*",
+        destination: `${backendUrl}/uploads/products/:path*`,
       },
-    ],
+    ];
   },
 };
 

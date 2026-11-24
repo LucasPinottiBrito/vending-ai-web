@@ -57,6 +57,7 @@ import {
 import { apiRequest, apiUpload, getErrorMessage } from "@/lib/api";
 import { formatCurrency } from "@/lib/formatters";
 import { productSchema } from "@/lib/validators";
+import { getProductImageSource } from "../productImageSource";
 import { ProductForm } from "./ProductForm";
 
 type Product = {
@@ -199,15 +200,6 @@ export function ProductsAdmin() {
     setCategory("all");
   };
 
-  const resolveImageUrl = (product: Product) => {
-    if (product.image_url) return product.image_url;
-    if (product.image_path) {
-      const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000";
-      return `${apiUrl}${product.image_path}`;
-    }
-    return null;
-  };
-
   return (
     <AdminShell>
       <div className="flex flex-col gap-6">
@@ -328,7 +320,7 @@ export function ProductsAdmin() {
                       </TableRow>
                     ) : (
                       products.map((product) => {
-                        const imageUrl = resolveImageUrl(product);
+                        const imageUrl = getProductImageSource(product);
                         return (
                           <TableRow key={product.id}>
                             <TableCell>
@@ -338,6 +330,7 @@ export function ProductsAdmin() {
                                     src={imageUrl}
                                     alt={product.name}
                                     fill
+                                    unoptimized
                                     sizes="40px"
                                     className="object-cover"
                                   />

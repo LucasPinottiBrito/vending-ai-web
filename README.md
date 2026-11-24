@@ -24,8 +24,10 @@ docker compose ps
 O Compose usa backend/.env.example e frontend/.env.example; arquivos .env locais são opcionais e não devem ser publicados. Schema e seed são carregados automaticamente quando o volume MySQL está vazio. Não remova volumes para iniciar a aplicação.
 
 - [Frontend](http://localhost:3000)
-- [Saúde da API](http://localhost:4000/api/health)
-- MySQL: localhost:3306. O runtime não usa a porta 27017.
+- [Saúde da API pelo frontend](http://localhost:3000/api/health)
+- Acesso direto no PC: API em `127.0.0.1:4000` e MySQL em `127.0.0.1:3306`.
+
+Para abrir a demonstração em outro dispositivo na mesma rede privada, siga o [guia de acesso pela rede local](docs/usage/docker.md#acesso-pela-rede-local).
 
 Contas somente de demonstração local: admin@example.com / Admin@123 e cliente@example.com / Cliente@123. Pagamentos atuais são simulados.
 

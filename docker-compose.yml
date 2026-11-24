@@ -8,14 +8,14 @@ services:
       MYSQL_PASSWORD: vending_pass
       MYSQL_ROOT_PASSWORD: root_pass
     ports:
-      - "3306:3306"
+      - "127.0.0.1:3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
       - ./database/mysql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
       - ./database/mysql/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
       - ./backend/src/modules/audit/schema.sql:/docker-entrypoint-initdb.d/03_audit.sql:ro
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot_pass"]
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot_pass"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -32,7 +32,7 @@ services:
       - path: ./backend/.env
         required: false
     ports:
-      - "4000:4000"
+      - "127.0.0.1:4000:4000"
     volumes:
       - ./backend/src/uploads/products:/app/src/uploads/products
     depends_on:
@@ -59,7 +59,7 @@ services:
       HOSTNAME: 0.0.0.0
       PORT: 3000
     ports:
-      - "3000:3000"
+      - "${WEB_BIND_ADDRESS:-127.0.0.1}:3000:3000"
     depends_on:
       backend:
         condition: service_healthy

@@ -6,7 +6,11 @@ const multer = require("multer");
 const env = require("../config/env");
 const ApiError = require("./ApiError");
 
-const allowedMimeTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+const imageExtensions = new Map([
+  ["image/jpeg", ".jpg"],
+  ["image/png", ".png"],
+  ["image/webp", ".webp"],
+]);
 const allowedJsonMimeTypes = new Set([
   "application/json",
   "text/json",
@@ -21,19 +25,17 @@ const storage = multer.diskStorage({
     cb(null, env.uploadPath);
   },
   filename(req, file, cb) {
-    const ext = path.extname(file.originalname).toLowerCase();
-    const safeBase = path
-      .basename(file.originalname, ext)
+    const safeBase = path.parse(file.originalname).name
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/(^-|-$)/g, "");
 
-    cb(null, `${Date.now()}-${safeBase || "product"}${ext}`);
+    cb(null, `${Date.now()}-${safeBase || "product"}${imageExtensions.get(file.mimetype)}`);
   },
 });
 
 function imageFileFilter(req, file, cb) {
-  if (!allowedMimeTypes.has(file.mimetype)) {
+  if (!imageExtensions.has(file.mimetype)) {
     cb(new ApiError(400, "Invalid image type", "INVALID_FILE_TYPE"));
     return;
   }

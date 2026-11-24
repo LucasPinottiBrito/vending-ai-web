@@ -1,133 +1,45 @@
-# Docker Usage
+# Executar a plataforma no Docker
 
-Este guia descreve como executar a infraestrutura Docker da Vending Machine Web Platform.
+Na pasta `web-platform`, com o Docker Desktop aberto:
 
-## Servicos
-
-O Compose sobe quatro servicos principais:
-
-| Servico | Imagem/build | Porta | Uso |
-| --- | --- | ---: | --- |
-| `backend` | `./backend/Dockerfile` | 4000 | API Node.js + Express |
-| `frontend` | `./frontend/Dockerfile` | 3000 | Aplicacao Next.js |
-| `mysql` | `mysql:8.0` | 3306 | Banco relacional principal |
-| `mongodb` | `mongo:7` | 27017 | Logs em MongoDB |
-
-Todos os servicos entram na rede `vending_network`.
-
-O MySQL executa automaticamente `database/mysql/schema.sql` e `database/mysql/seed.sql` na primeira inicializacao, quando `mysql_data` ainda esta vazio.
-
-## Variaveis de ambiente
-
-Arquivos de exemplo:
-
-```bash
-backend/.env.example
-frontend/.env.example
-```
-
-Para customizar valores locais, copie os exemplos:
-
-```bash
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env
-```
-
-O Compose carrega `.env.example` e tambem carrega `.env` quando existir. Os valores de `.env` podem sobrescrever os exemplos.
-
-## Subir os servicos
-
-Validar a sintaxe primeiro:
-
-```bash
-docker compose config
-```
-
-Construir e subir em primeiro plano:
-
-```bash
-docker compose up --build
-```
-
-Construir e subir em segundo plano:
-
-```bash
+```powershell
+docker compose config --quiet
 docker compose up --build -d
-```
-
-## Parar os servicos
-
-Parar sem apagar dados:
-
-```bash
-docker compose down
-```
-
-Parar e remover volumes persistentes:
-
-```bash
-docker compose down -v
-```
-
-Use `down -v` somente quando quiser apagar dados do MySQL e MongoDB.
-
-## Volumes
-
-| Volume/pasta | Montagem | Finalidade |
-| --- | --- | --- |
-| `mysql_data` | `/var/lib/mysql` | Dados do MySQL |
-| `mongo_data` | `/data/db` | Dados do MongoDB |
-| `./backend/src/uploads/products` | `/app/src/uploads/products` | Upload local de imagens de produtos |
-| `./database/mysql/schema.sql` | `/docker-entrypoint-initdb.d/01_schema.sql` | Schema inicial do MySQL |
-| `./database/mysql/seed.sql` | `/docker-entrypoint-initdb.d/02_seed.sql` | Dados iniciais do MySQL |
-
-## URLs e portas
-
-- Frontend: http://localhost:3000
-- Backend: http://localhost:4000
-- Healthcheck backend: http://localhost:4000/health
-- MySQL: `localhost:3306`
-- MongoDB: `localhost:27017`
-
-## Credenciais locais do MySQL
-
-```txt
-database: vending_machine
-user: vending_user
-password: vending_pass
-root password: root_pass
-```
-
-## Validacoes manuais
-
-Verificar status dos containers:
-
-```bash
 docker compose ps
+Invoke-RestMethod http://localhost:3000/api/health
 ```
 
-Verificar MySQL:
+Abra `http://localhost:3000`. O frontend encaminha `/api` e `/uploads/products` para o backend na rede interna do Docker. Para diagnóstico no PC, a API também responde em `http://127.0.0.1:4000/health` e o MySQL em `127.0.0.1:3306`.
 
-```bash
-docker compose exec mysql mysqladmin ping -h localhost -uroot -proot_pass
-docker compose exec mysql mysql -uvending_user -pvending_pass -e "SELECT 1;" vending_machine
-docker compose exec mysql mysql -uvending_user -pvending_pass -e "SHOW TABLES;" vending_machine
+O Compose carrega os exemplos de ambiente e os arquivos `backend/.env` e `frontend/.env` quando eles existem. O volume `mysql_data` guarda as informações do banco, com schema e seed aplicados no primeiro uso. O diretório `backend/src/uploads/products` guarda as imagens entre reinicializações. `docker compose down` para os serviços e preserva esses dados.
+
+## Acesso pela rede local
+
+Use contas e dados de demonstração em uma rede privada. Antes de liberar o acesso, confira se `backend/.env` contém um `JWT_SECRET` próprio. Para gerar um valor aleatório no PowerShell:
+
+```powershell
+$bytes = New-Object byte[] 32
+$rng = [Security.Cryptography.RandomNumberGenerator]::Create()
+$rng.GetBytes($bytes)
+$rng.Dispose()
+[Convert]::ToBase64String($bytes)
 ```
 
-Verificar MongoDB:
+Use esse valor em `JWT_SECRET` no arquivo local. Trocar o segredo faz as sessões anteriores expirarem.
 
-```bash
-docker compose exec mongodb mongosh --quiet --eval "db.adminCommand('ping')"
+1. Adicione `WEB_BIND_ADDRESS=0.0.0.0` ao arquivo `web-platform/.env`. As portas diretas 4000 e 3306 continuam acessíveis apenas no PC.
+2. Rode `docker compose up --build -d` e use `ipconfig` para descobrir o IPv4 da conexão Wi-Fi ou Ethernet que está na mesma rede que o celular.
+3. Abra `http://<IPv4-do-PC>:3000` no segundo dispositivo. Use `http://<IPv4-do-PC>:3000/m/<slug>` como destino do QR Code do catálogo. Se o endereço IP do PC mudar, atualize o QR Code.
+4. No segundo dispositivo, abra `/api/health` na porta 3000 e confira o catálogo, as imagens e o login. O navegador guarda sessões por endereço, então entre novamente se antes usou `localhost`. Se o site abrir só no PC, confirme que ambos estão na mesma rede e que a rede Wi-Fi permite comunicação entre dispositivos.
+
+Se o firewall do Windows bloquear o acesso, confirme que a rede da demonstração tem perfil Privado. Em um PowerShell como administrador, libere a porta 3000 para a sub-rede local:
+
+```powershell
+New-NetFirewallRule -Name VendingAI-LAN-3000 -DisplayName "Vending AI (LAN 3000)" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 3000 -Profile Private -RemoteAddress LocalSubnet
 ```
 
-Verificar backend:
+Para encerrar o acesso pela rede, defina `WEB_BIND_ADDRESS=127.0.0.1` no arquivo `web-platform/.env` e reaplique com `docker compose up -d`. Se criou a regra de firewall, remova-a no PowerShell como administrador:
 
-```bash
-curl http://localhost:4000/health
-```
-
-Verificar frontend:
-
-```bash
-curl http://localhost:3000
+```powershell
+Remove-NetFirewallRule -Name VendingAI-LAN-3000
 ```

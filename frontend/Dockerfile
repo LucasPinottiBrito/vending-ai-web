@@ -9,6 +9,7 @@ FROM node:20-alpine AS builder
 
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
+ENV BACKEND_INTERNAL_URL=http://backend:4000
 
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .

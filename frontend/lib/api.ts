@@ -49,13 +49,6 @@ export class ApiClientError extends Error {
   }
 }
 
-export function getApiBaseUrl(): string {
-  return (process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000").replace(
-    /\/$/,
-    "",
-  );
-}
-
 export function buildQuery(
   query?: ApiRequestOptions["query"],
 ): string {
@@ -84,7 +77,7 @@ export function buildApiUrl(
   }
 
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${getApiBaseUrl()}${normalizedPath}${buildQuery(query)}`;
+  return `${normalizedPath}${buildQuery(query)}`;
 }
 
 function getStoredToken(): string | null {

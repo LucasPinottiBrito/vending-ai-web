@@ -8,10 +8,10 @@ O frontend deve ser a camada de visualizacao e interacao do usuario. Ele consome
 
 ## Como rodar localmente
 
-Na raiz do repositorio, suba os servicos necessarios ou rode pelo menos backend, MySQL e MongoDB:
+Na pasta `web-platform`, suba o backend e o MySQL:
 
 ```bash
-docker compose up --build backend mysql mongodb
+docker compose up --build -d backend
 ```
 
 Em outro terminal:
@@ -25,12 +25,12 @@ npm run dev
 URLs:
 
 - Frontend: `http://localhost:3000`
-- Backend health: `http://localhost:4000/health`
-- Backend API health: `http://localhost:4000/api/health`
+- Saúde da API pelo frontend: `http://localhost:3000/api/health`
+- Saúde da API direta: `http://127.0.0.1:4000/health`
 
 ## Como rodar via Docker
 
-Na raiz do repositorio:
+Na pasta `web-platform`:
 
 ```bash
 docker compose up --build
@@ -39,9 +39,8 @@ docker compose up --build
 Resultado esperado:
 
 - `frontend` em `http://localhost:3000`
-- `backend` em `http://localhost:4000`
-- `mysql` em `localhost:3306`
-- `mongodb` em `localhost:27017`
+- Acesso direto no PC: `backend` em `http://127.0.0.1:4000` e `mysql` em `127.0.0.1:3306`.
+- [Acesso pelo IP a partir de outro dispositivo](docker.md#acesso-pela-rede-local).
 
 ## Credenciais seed
 
@@ -123,7 +122,7 @@ npm run build
 Validacao HTTP local:
 
 ```powershell
-Invoke-RestMethod -Uri http://localhost:4000/health
+Invoke-RestMethod -Uri http://localhost:3000/api/health
 Invoke-WebRequest -Uri http://localhost:3000 -UseBasicParsing
 ```
 

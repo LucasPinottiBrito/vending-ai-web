@@ -2,7 +2,7 @@
 
 # Frontend - Vending AI Web Platform
 
-Aplicacao Next.js/React da plataforma web da vending machine. O frontend consome somente o backend Express configurado em `NEXT_PUBLIC_API_URL`; nao acessa MySQL nem MongoDB diretamente.
+Aplicação Next.js/React da plataforma web da vending machine. O navegador usa os caminhos `/api` e `/uploads/products` no endereço do frontend. O Next.js encaminha essas requisições ao Express.
 
 ## Stack
 
@@ -27,10 +27,13 @@ cp .env.example .env
 Valores esperados:
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:4000
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+BACKEND_INTERNAL_URL=http://127.0.0.1:4000
 NEXT_PUBLIC_WHATSAPP_SUPPORT_URL=https://wa.me/55XXXXXXXXXXX
 ```
+
+`BACKEND_INTERNAL_URL` é opcional fora do Docker e precisa estar disponível durante `next build` para builds standalone. O Dockerfile configura esse valor no build para usar o serviço `backend`.
+
+As fontes Geist e Geist Mono são carregadas de `app/fonts`. Os arquivos vêm do pacote oficial Geist 1.9.2 e incluem a licença OFL.
 
 ## Scripts
 
@@ -88,7 +91,7 @@ Rotas administrativas adicionais (usuários e pagamentos já possuem endpoints; 
 
 O client central fica em `lib/api.ts` e padroniza:
 
-- `NEXT_PUBLIC_API_URL`;
+- chamadas na mesma origem, com caminhos sob `/api`;
 - headers `Authorization: Bearer <token>`;
 - parse do envelope `{ success, message, data, error }`;
 - `ApiClientError`;

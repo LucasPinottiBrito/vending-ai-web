@@ -70,7 +70,7 @@ O caminho publico e salvo em `products.image_path`:
 /uploads/products/1710000000000-produto.png
 ```
 
-A API tambem retorna `image_url`, montada a partir de `PUBLIC_UPLOAD_BASE_URL`.
+A API também retorna `image_url`, montada a partir de `PUBLIC_UPLOAD_BASE_URL`. O frontend usa o caminho relativo do arquivo para carregá-lo na mesma origem da página, inclusive pelo IP na rede local.
 
 ## Servir Arquivos
 
@@ -83,7 +83,7 @@ GET /uploads/products/<arquivo>
 Exemplo:
 
 ```txt
-http://localhost:4000/uploads/products/1710000000000-produto.png
+http://localhost:3000/uploads/products/1710000000000-produto.png
 ```
 
 ## Logs
