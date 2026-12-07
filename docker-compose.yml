@@ -35,7 +35,7 @@ services:
     ports:
       - "127.0.0.1:4000:4000"
     volumes:
-      - ./backend/src/uploads/products:/app/src/uploads/products
+      - ./backend/src/uploads:/app/src/uploads
     depends_on:
       mysql:
         condition: service_healthy

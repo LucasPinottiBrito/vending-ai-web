@@ -1,10 +1,15 @@
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 
 const request = require("supertest");
 
-const app = require("../src/app");
 const env = require("../src/shared/config/env");
+
+const uploadFixture = fs.mkdtempSync(path.join(os.tmpdir(), "vending-product-upload-"));
+env.uploadPath = path.join(uploadFixture, "products");
+
+const app = require("../src/app");
 const mysql = require("../src/shared/config/mysql");
 const audit = require("./helpers/audit");
 const { hashPassword } = require("../src/shared/utils/password");
@@ -100,8 +105,12 @@ describe("product CRUD routes", () => {
   });
 
   afterAll(async () => {
-    await cleanup();
-    await mysql.closePool();
+    try {
+      await cleanup();
+    } finally {
+      await mysql.closePool();
+      fs.rmSync(uploadFixture, { recursive: true, force: true });
+    }
   });
 
   test("creates product as admin", async () => {
@@ -218,7 +227,10 @@ describe("product CRUD routes", () => {
     });
   });
 
-  test("uploads product image as admin and serves it statically", async () => {
+  test("recreates the upload directory and serves the uploaded product image", async () => {
+    fs.mkdirSync(env.uploadPath, { recursive: true });
+    fs.rmdirSync(env.uploadPath);
+
     const response = await request(app)
       .post(`/api/products/${createdProduct.id}/image`)
       .set("Authorization", `Bearer ${admin.token}`)
@@ -230,7 +242,8 @@ describe("product CRUD routes", () => {
 
     expect(response.body.data.product.image_path).toMatch(/^\/uploads\/products\/.+\.png$/);
 
-    await request(app).get(response.body.data.product.image_path).expect(200);
+    const image = await request(app).get(response.body.data.product.image_path).expect(200);
+    expect(image.body).toEqual(tinyPng);
   });
 
   test("deletes product by deactivating it as admin", async () => {

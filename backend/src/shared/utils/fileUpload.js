@@ -18,11 +18,9 @@ const allowedJsonMimeTypes = new Set([
   "application/octet-stream",
 ]);
 
-fs.mkdirSync(env.uploadPath, { recursive: true });
-
 const storage = multer.diskStorage({
   destination(req, file, cb) {
-    cb(null, env.uploadPath);
+    fs.mkdir(env.uploadPath, { recursive: true }, (error) => cb(error, env.uploadPath));
   },
   filename(req, file, cb) {
     const safeBase = path.parse(file.originalname).name

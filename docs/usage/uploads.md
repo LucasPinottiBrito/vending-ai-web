@@ -10,13 +10,13 @@ Imagens de produtos sao salvas em:
 backend/src/uploads/products
 ```
 
-No Docker Compose, a pasta e montada no container backend:
+No Docker Compose, o diretório pai é montado no contêiner do backend:
 
 ```txt
-./backend/src/uploads/products:/app/src/uploads/products
+./backend/src/uploads:/app/src/uploads
 ```
 
-Isso preserva as imagens fora do ciclo de vida do container.
+As imagens são mantidas no mesmo caminho no host entre recriações do contêiner. O backend recria a subpasta `products`, se ela estiver ausente, antes de gravar uma nova imagem.
 
 ## Variaveis
 
