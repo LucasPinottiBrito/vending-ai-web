@@ -8,8 +8,14 @@ const createMainRouter = require("./modules/router");
 const ApiError = require("./shared/utils/ApiError");
 const errorMiddleware = require("./shared/middlewares/error_middleware");
 const logMiddleware = require("./shared/middlewares/log_middleware");
+const { StripeGateway, stripeSettings } = require("./modules/payments/StripeGateway");
+const StripeCheckoutService = require("./modules/payments/StripeCheckoutService");
+const { mountStripeWebhook, mountStripeCheckout } = require("./modules/payments/StripeCheckoutRoutes");
 
 const app = express();
+const settings = stripeSettings();
+const stripeCheckout = settings ? new StripeCheckoutService(settings, new StripeGateway(settings)) : null;
+app.locals.stripeCheckout = stripeCheckout;
 
 app.use(
   cors({
@@ -17,6 +23,7 @@ app.use(
     credentials: true,
   }),
 );
+mountStripeWebhook(app, stripeCheckout);
 app.use(express.json());
 app.use(
   "/uploads/products",
@@ -29,6 +36,7 @@ app.use(
 );
 
 app.use(logMiddleware);
+mountStripeCheckout(app, stripeCheckout);
 
 const mainRouter = createMainRouter();
 

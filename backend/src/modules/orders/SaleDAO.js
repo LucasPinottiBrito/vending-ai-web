@@ -11,6 +11,10 @@ const saleSelect = `
 
 class SaleDAO {
   async create(data, connection = mysql) {
+    const paymentMethod = data.payment_method || "WALLET";
+    if (paymentMethod === "WALLET" && data.user_id == null) {
+      throw new Error("Wallet purchases require an account");
+    }
     const [result] = await connection.query(
       `INSERT INTO sales (user_id, machine_id, status, payment_method, total_cents, failure_reason)
        VALUES (?, ?, ?, ?, ?, ?)`,
@@ -18,7 +22,7 @@ class SaleDAO {
         data.user_id,
         data.machine_id,
         data.status,
-        data.payment_method || "WALLET",
+        paymentMethod,
         data.total_cents,
         data.failure_reason || null,
       ],

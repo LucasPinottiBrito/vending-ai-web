@@ -45,6 +45,10 @@ class DispenseCommandService {
 
   
 
+  canPublish() {
+    return this.mqttService.isConnected();
+  }
+
   async publishPendingCommand(commandOrId, context = {}) {
     const command =
       typeof commandOrId === "object"
@@ -78,10 +82,7 @@ class DispenseCommandService {
     }
 
     const after = normalizeDispenseCommand(
-      await this.dispenseCommandDAO.update(command.id, {
-        status: "PUBLISHED",
-        published_at: new Date(),
-      }),
+      await this.dispenseCommandDAO.markPublished(command.id, new Date()),
     );
 
     await this.logService.recordCrud("UPDATE", {

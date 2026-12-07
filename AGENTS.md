@@ -2,14 +2,14 @@
 
 ## Escopo vigente
 
-O usuário autorizou rever a arquitetura e os requisitos acadêmicos em 2 de novembro de 2026. A especificação vigente é docs/especificacao-plataforma-v2.md; a v1.0 é histórica. Siga docs/plano-reformulacao.md e entregue uma etapa executável por vez.
+O usuário autorizou rever a arquitetura e os requisitos acadêmicos em 2 de novembro de 2026. A especificação vigente é docs/especificacao-plataforma-v2.md. Siga docs/plano-reformulacao.md e entregue uma etapa executável por vez.
 
 ## Estado atual e destino
 
-- Atual (etapas 1–3 concluídas): Next.js/React, API Express e MySQL para negócio e auditoria; JWT, carteira e pagamentos mockados; MQTT externo. São três serviços locais. A fundação visual e a navegação por perfil estão prontas; as jornadas completas serão reformuladas nas etapas 4–5.
-- Backend em src/modules por funcionalidade e src/shared para infraestrutura. Frontend em features, app, components/ui, components/layout e lib. Consulte docs/etapa2/validacao.md e o inventário atual.
+- Atual: Next.js/React, API Express e MySQL para negócio e auditoria; JWT, carteira com recarga mockada, Stripe Checkout em sandbox e MQTT externo. São três serviços locais.
+- Backend em src/modules por funcionalidade e src/shared para infraestrutura. Frontend em features, app, components/ui, components/layout e lib. Consulte docs/api/backend-architecture.md.
 - Controllers finos, validação de entrada, serviços para regras de negócio e DAOs/repositórios para persistência. As interfaces abstratas e seus métodos sem uso foram removidos; não recriar contratos CRUD artificiais.
-- Não adicionar microsserviços, outro banco, fila ou broker local sem necessidade demonstrada. MongoDB só está disponível no Compose legado para migração/reversão, com volume preservado; não é dependência do runtime.
+- Não adicionar microsserviços, outro banco, fila ou broker local sem necessidade demonstrada. MongoDB é usado apenas pelas ferramentas de recuperação de auditoria, fora do Compose.
 - Preservar a divisão frontend atual por features. Layout, feedback e primitivas compartilhadas ficam em components. A etapa 3 estabelece identidade visual, layouts por área e navegação por perfil; seguir DESIGN.md e docs/etapa3/validacao.md nas jornadas das etapas 4–5. Não recriar navegação de conta dentro de cada feature: ela pertence a app/account/layout.tsx.
 
 ## Produto e invariantes
@@ -21,7 +21,7 @@ O usuário autorizou rever a arquitetura e os requisitos acadêmicos em 2 de nov
 - Máquina sem heartbeat não pode vender; não simular disponibilidade na interface. Testes podem usar cliente MQTT simulado e fixtures próprias.
 - Usuário comum só acessa seus dados; rotas administrativas exigem ADMIN na API. No redesign, links administrativos aparecem apenas para ADMIN autenticado, em desktop e celular.
 - A sessão no navegador deve ter snapshot inicial compatível com SSR e sincronizar login/logout entre componentes e abas.
-- Pagamento direto via Mercado Pago sandbox é a direção proposta para a etapa 6. A aplicação atual permanece mockada até essa entrega; não remover carteira, confirmar cobrança por retorno de URL ou expor credenciais no frontend.
+- Pagamento direto da etapa 6 usa Stripe Checkout em sandbox, com cartão de teste e Pix simulado. Preservar a carteira, confirmar pagamentos no servidor e manter credenciais fora do frontend.
 - Manter os tópicos vending/{machine_id}/actions, events e status e os identificadores esperados pelo firmware. Firmware fica fora desta entrega.
 
 ## Trabalho e verificação

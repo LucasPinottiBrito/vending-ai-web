@@ -3,7 +3,7 @@ const mysql = require("../../shared/config/mysql");
 const saleFields = `
   s.id,
   s.user_id,
-  u.name AS user_name,
+  COALESCE(u.name, 'Visitante') AS user_name,
   u.email AS user_email,
   s.machine_id,
   m.slug AS machine_slug,
@@ -77,7 +77,7 @@ class ReportDAO {
     const [rows] = await mysql.query(
       `SELECT ${saleFields}
        FROM sales s
-       INNER JOIN users u ON u.id = s.user_id
+       LEFT JOIN users u ON u.id = s.user_id
        INNER JOIN machines m ON m.id = s.machine_id
        ${whereSql}
        ORDER BY s.created_at ASC, s.id ASC

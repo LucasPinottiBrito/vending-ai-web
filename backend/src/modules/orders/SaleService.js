@@ -52,7 +52,7 @@ class SaleService {
 
     this.assertCanAccessSale(details.sale, context);
 
-    const expired = await this.expireStaleDispenseForSale(id, context);
+    const expired = details.sale.payment_method === "WALLET" && await this.expireStaleDispenseForSale(id, context);
     if (expired) {
       details = await this.getSaleDetails(id);
     }
@@ -294,7 +294,7 @@ class SaleService {
     const transactions = (await this.walletTransactionDAO.findBySaleId(sale.id, connection)).map(
       normalizeWalletTransaction,
     );
-    const wallet = normalizeWallet(await this.walletDAO.findByUserId(sale.user_id, connection));
+    const wallet = sale.user_id === null ? null : normalizeWallet(await this.walletDAO.findByUserId(sale.user_id, connection));
 
     return {
       sale,

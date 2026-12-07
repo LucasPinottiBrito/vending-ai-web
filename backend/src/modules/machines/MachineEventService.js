@@ -323,7 +323,8 @@ class MachineEventService {
         ),
       );
 
-      if (commandBefore.status === "SUCCESS" || saleBefore.status === "DISPENSED") {
+      if (commandBefore.status === "SUCCESS" || saleBefore.status === "DISPENSED" ||
+          (saleBefore.payment_method === "STRIPE" && ["FAILED", "REFUNDED"].includes(saleBefore.status))) {
         const event = await this.createEventRecord(data, commandBefore, connection);
         await connection.commit();
         await this.logService.recordCrud("CREATE", {
@@ -391,9 +392,11 @@ class MachineEventService {
           { forUpdate: true },
         ),
       );
-      const existingRefunds = await this.findRefundTransactions(saleBefore.id, connection);
+      const stripeSale = saleBefore.payment_method === "STRIPE";
+      const existingRefunds = stripeSale ? [] : await this.findRefundTransactions(saleBefore.id, connection);
 
-      if (commandBefore.status === "FAILED" && saleBefore.status === "REFUNDED" && existingRefunds.length > 0) {
+      if ((stripeSale && ["FAILED", "REFUNDED", "DISPENSED"].includes(saleBefore.status)) ||
+          (commandBefore.status === "FAILED" && saleBefore.status === "REFUNDED" && existingRefunds.length > 0)) {
         const event = await this.createEventRecord(data, commandBefore, connection);
         await connection.commit();
         await this.logService.recordCrud("CREATE", {
@@ -423,6 +426,15 @@ class MachineEventService {
       const failedSale = normalizeSale(
         await this.saleDAO.update(saleBefore.id, { status: "FAILED", failure_reason: data.reason || "Dispense failed" }, connection),
       );
+      if (stripeSale) {
+        const event = await this.createEventRecord(data, commandAfter, connection);
+        await connection.commit();
+        await this.logService.recordCrud("CREATE", {
+          context, table: "machine_events", recordId: event.id, after: event,
+          details: this.logDetails(data),
+        });
+        return { event, command: commandAfter, sale: failedSale, inventory: inventoryAfter, idempotent: false };
+      }
       const walletBefore = normalizeWallet(await this.walletDAO.findByUserId(saleBefore.user_id, connection, { forUpdate: true }));
       const walletAfter = normalizeWallet(await this.walletDAO.credit(walletBefore.id, saleBefore.total_cents, connection));
       const refund = normalizeWalletTransaction(

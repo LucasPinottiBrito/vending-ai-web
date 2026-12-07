@@ -8,12 +8,12 @@ O usuário autorizou rever a arquitetura e os requisitos acadêmicos. Portanto, 
 
 Proposta: Next.js/React no frontend, uma API Express organizada por funcionalidade e MySQL para dados e auditoria. MQTT permanece como integração externa da API. São **três serviços locais**, sem adicionar microsserviços, filas ou outro banco para este porte de projeto.
 
-Sugestão de pagamento: **Mercado Pago Checkout Pro em ambiente de teste**, inicialmente para pagamento por compra. É uma proposta de produto, não uma decisão já implementada: a carteira atual fica disponível na transição e seus saldos e histórico são preservados. A retirada definitiva da carteira depende de resolver todos os saldos e compras pendentes.
+Provedor escolhido: **Stripe Checkout em sandbox**, para compras avulsas de visitantes com cartão e Pix de teste. A carteira continua disponível e seus saldos e histórico são preservados.
 
 ## Diagnóstico com base na documentação e no código
 
 - `AGENTS.md` e a especificação v1.0 ainda descrevem requisitos acadêmicos obrigatórios. O README e alguns guias descrevem módulos já implementados como futuros ou pendentes.
-- `docs/usage/frontend-polishing.md` descreve máquinas apresentadas como online na demonstração, enquanto os componentes atuais tratam ausência de heartbeat. A documentação precisa refletir o comportamento real.
+- O modo de demonstração anterior apresentava máquinas como online sem heartbeat. A disponibilidade agora depende do heartbeat recebido pelo backend.
 - `components/admin/ReportsAdmin.tsx` e `components/reports/ReportsAdmin.tsx` coexistem; a rota importa a versão de `admin`. Há dois `MachineStatusBadge` com responsabilidades equivalentes em `catalog` e `machines`. Confirmar todos os usos antes de consolidar.
 - `AppHeader.tsx` inclui `/admin` em `navItems`, independentemente da sessão, além de já ter uma entrada condicionada no menu do usuário.
 - O layout carrega Geist, mas `globals.css` redefine `--font-sans: var(--font-sans)`. Essa autorreferência é uma hipótese concreta para a queda na fonte padrão serifada observada na captura de teste. A confirmação será feita pelo estilo computado no navegador.
@@ -75,7 +75,7 @@ Concentrar no painel os dados acionáveis: estoque baixo, máquinas sem comunica
 
 ### 6. Integrar pagamento por compra em sandbox
 
-Criar um pequeno contrato de provedor para criar checkout, consultar pagamento e solicitar reembolso. Implementar apenas dois adaptadores necessários: simulado para testes automatizados e Mercado Pago para teste integrado. Não criar uma infraestrutura para vários gateways antecipadamente.
+Usar a API Checkout Sessions do Stripe para criar checkouts de visitantes, consultar pagamentos e solicitar reembolsos. Os testes automatizados simulam o provedor e a máquina.
 
 Planejar migrações aditivas: relação entre pagamento e pedido, moeda, ambiente, referência externa, estado do checkout, expiração, eventos recebidos e solicitações de reembolso. Revisar as restrições MySQL atuais e manter registros legados de carteira intactos. Separar status de pagamento dos status de entrega.
 
@@ -85,17 +85,17 @@ Fluxo proposto:
 2. Cria o checkout no provedor fora da transação MySQL, com referência do pedido e tratamento de timeout/repetição. Falha nessa criação libera ou expira a reserva.
 3. Cliente segue ao checkout hospedado. O retorno ao site apenas mostra o estado consultado na API.
 4. Webhook autenticado, seguido de consulta ao provedor, confirma referência, valor, moeda, conta recebedora e ambiente. Eventos duplicados ou fora de ordem não repetem efeitos.
-5. Antes de dispensar, conferir validade da reserva e disponibilidade da máquina. Gravar a intenção de comando no banco e publicar pelo MQTT com o mesmo identificador em tentativas repetidas. Eventos da máquina também precisam ser idempotentes.
+5. Antes de dispensar, conferir validade da reserva e disponibilidade da máquina. Gravar um comando com identificador único e publicá-lo no MQTT pelo serviço de retirada da carteira. A ESP32 envia o resultado. Se o envio já pode ter ocorrido e o resultado faltar, manter o pedido em revisão.
 6. Pagamento recusado, cancelamento ou expiração liberam a reserva. Pagamento aprovado após a expiração ou quando a máquina já não pode entregar inicia reembolso, sem dispensar item sem reserva válida.
-7. Falha ou timeout de retirada inicia reembolso no provedor. Registrar solicitação pendente e repetir de forma controlada; marcar reembolsado somente após confirmação. Compras antigas com carteira continuam usando sua regra original de estorno.
+7. Falha confirmada de retirada inicia reembolso no provedor. Registrar solicitação pendente e repetir de forma controlada. Marcar reembolsado após confirmação. Compras com carteira continuam usando sua regra original de estorno.
 
 Reconciliar pagamentos e reembolsos pendentes após perda de webhook ou reinício. Se um comando já foi enviado e seu resultado é incerto, não disparar outra entrega nem concluir reembolso cegamente: registrar a ocorrência para reconciliação/suporte.
 
-Primeira prova externa com cartão de teste, que permite verificar aprovação e recusa. A documentação do Checkout Pro informa que meios offline como Pix podem permanecer pendentes no teste; portanto, não tratar a geração de um Pix como comprovação de pagamento integrado aprovado.
+Na primeira prova externa, verificar cartão aprovado e recusado, Pix autorizado e expirado por meio de **Simulate scan**, e reembolso confirmado no sandbox.
 
-**Dependências da etapa:** aplicação/contas de teste do Mercado Pago, credenciais somente no backend e endpoint HTTPS acessível ao provedor para webhook. A escolha exata da API/SDK e a configuração dos meios de pagamento serão verificadas na implementação.
+**Dependências da etapa:** sandbox Stripe com cartão e Pix, chave restrita no backend e ESP32 conectada ao MQTT. O backend consulta o Stripe e aceita webhooks assinados quando configurados. Consulte o [guia Stripe de teste](usage/stripe-test.md).
 
-**Concluída quando:** pagamento de teste aprovado produz exatamente uma entrega simulada; recusa/expiração não entrega; falha da máquina gera um único reembolso; retorno forjado, webhook repetido e reinício não duplicam cobrança, reserva, entrega ou devolução.
+**Concluída quando:** pagamento de teste aprovado produz uma retirada física; recusa ou expiração não gera comando; falha da máquina gera um único reembolso; retorno forjado, webhook repetido e reinício não duplicam cobrança, reserva, entrega ou devolução.
 
 ### 7. Validar a nova versão e concluir a transição
 
@@ -117,9 +117,8 @@ Arquitetura alvo e pagamento direto são recomendações deste plano. A autoriza
 
 Fontes locais: especificação v1.0, `AGENTS.md`, `PRODUCT.md`, READMEs, guias de arquitetura, autenticação, carteira/pagamentos, frontend, polimento e testes, além dos componentes, serviços e schema mencionados acima. A captura `docs/testing/wallet-validation.jpg` foi usada como referência visual existente; não foi produzida nova auditoria visual nesta revisão.
 
-Fontes oficiais do provedor, consultadas em 2 de novembro de 2026:
+Referências oficiais do Stripe:
 
-- [Mercado Pago — Checkout Pro](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-preferences/overview).
-- [Mercado Pago — compras de teste e limitações de meios offline](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-preferences/integration-test/test-purchases).
-- [Mercado Pago — notificações e validação de webhooks](https://www.mercadopago.com.br/developers/pt/docs/checkout-pro-preferences/payment-notifications).
-- [Stripe — sandboxes](https://docs.stripe.com/sandboxes), alternativa considerada, sem previsão de integrar dois provedores nesta versão.
+- [Stripe Checkout hospedado](https://docs.stripe.com/checkout/quickstart).
+- [Pix de teste no Checkout](https://docs.stripe.com/payments/pix/accept-a-payment?payment-ui=checkout).
+- [Stripe CLI para webhooks locais](https://docs.stripe.com/cli/listen).

@@ -18,7 +18,7 @@ Etapas 1 e 2 concluídas: três serviços locais, backend por módulos, frontend
 | Interfaces abstratas | IDAO/IService/IController obrigatórias | Retirar obrigatoriedade; simplificar conforme uso na etapa 2 |
 | Sessão | JWT Bearer no navegador | Preservar API; estabilizar hidratação e sincronização na etapa 1 |
 | Acesso administrativo | API protegida, link público | API sempre protegida; link somente para ADMIN autenticado na etapa 3 |
-| Pagamento | Carteira e recarga manual/mock | Manter na transição; checkout direto em sandbox na etapa 6 |
+| Pagamento | Carteira e recarga manual/mock | Preservar a carteira e oferecer checkout Stripe em sandbox na etapa 6 |
 | Histórico e saldos | MySQL | Preservar; nenhuma exclusão automática de saldos legados |
 | Operação | Máquinas, slots, estoque, eventos | Preservar regras e integração ESP32-S3 |
 | Recursos existentes | Upload, JSON, XML, PDF e gráfico | Preservar; unificar implementação e navegação |
@@ -45,9 +45,9 @@ Frontend Next.js → API Express → MySQL, com MQTT externo conectado à API. M
 
 ## Pagamentos planejados
 
-Proposta: Mercado Pago Checkout Pro em teste, com pagamento por compra. A confirmação precisa de webhook autenticado e consulta ao provedor; retorno do navegador não confirma pagamento. Reservas têm expiração; aprovação tardia ou entrega inviável exige reconciliação/reembolso. Separar estados de pagamento e entrega. Reembolso externo só é concluído após confirmação do provedor; compra antiga com carteira mantém estorno em carteira.
+Stripe Checkout em sandbox, com pagamento por compra em BRL para visitantes sem cadastro. A confirmação combina webhook autenticado e consulta ao Stripe. A tela de retorno acompanha separadamente o pagamento e a retirada. Reservas expiram e pagamentos tardios ou sem entrega confirmada podem exigir reembolso. As vendas com carteira continuam usando estorno em carteira.
 
-Essa integração não faz parte da etapa 1. A escolha de API/SDK, meios disponíveis e credenciais será verificada na etapa 6. Não haverá cobrança real nesta fase.
+Na etapa 6, os meios são cartão de teste e Pix simulado. O Stripe é habilitado pelo ambiente do backend e a retirada usa o fluxo MQTT da ESP32. Consulte o [guia Stripe de teste](usage/stripe-test.md).
 
 ## Entregas por etapa
 
@@ -56,7 +56,7 @@ Essa integração não faz parte da etapa 1. A escolha de API/SDK, meios dispon�
 3. Sistema visual sans-serif e navegação por perfil.
 4. Jornada completa do cliente redesenhada.
 5. Operação administrativa redesenhada.
-6. Pagamento e reembolso em sandbox integrados à dispensa simulada.
+6. Pagamento e reembolso em sandbox integrados à retirada física pela ESP32.
 7. Validação final em desktop/celular, documentação e conclusão da transição.
 
 Detalhes e critérios: plano-reformulacao.md. Evidências: etapa1/validacao.md e etapa2/validacao.md. A especificação v1.0 e relatórios anteriores descrevem versões históricas; não devem ser interpretados como retrato do runtime atual.

@@ -26,7 +26,6 @@ const env = {
     secret: process.env.JWT_SECRET || "change_this_secret",
     expiresIn: process.env.JWT_EXPIRES_IN || "1d",
   },
-  paymentMode: process.env.PAYMENT_MODE || "mock",
   mqtt: {
     host: process.env.MQTT_HOST || "broker.hivemq.com",
     port: Number(process.env.MQTT_PORT || 1883),
@@ -34,8 +33,6 @@ const env = {
     password: process.env.MQTT_PASSWORD || "",
     useTls: String(process.env.MQTT_USE_TLS || "false") === "true",
   },
-  whatsappSupportUrl:
-    process.env.WHATSAPP_SUPPORT_URL || "https://wa.me/55XXXXXXXXXXX",
 };
 
 env.uploadPath = path.resolve(process.cwd(), env.uploadDir);

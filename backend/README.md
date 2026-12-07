@@ -13,7 +13,7 @@ src/
     catalog/                # produtos e imagens
     machines/               # máquinas, slots, estoque, eventos e MQTT
     orders/                 # checkout, vendas e comandos de dispensa
-    payments/               # carteira e pagamentos mockados
+    payments/               # carteira, recarga mockada e Stripe Checkout em sandbox
     audit/                  # logs, filtros SQL, XML, schema e retenção
     admin/                  # dashboard, relatórios, gráficos e JSON
     health/                 # saúde da API
@@ -44,6 +44,6 @@ O schema audit_logs é criado de forma idempotente no início do servidor e ante
 
 ## Compatibilidade
 
-As 47 rotas existentes e os aliases sem /api foram preservados; novos consumidores devem usar /api. JWT, centavos inteiros, reservas e estornos permanecem no backend. Pagamentos externos ainda não estão integrados.
+Os aliases históricos sem `/api` foram preservados. Novos consumidores devem usar `/api`. O backend é responsável por JWT, valores em centavos, reservas e estornos. A [integração Stripe em sandbox](../docs/usage/stripe-test.md) usa o fluxo MQTT da ESP32.
 
 Consultar [inventário](../docs/etapa2/inventario.json), [arquitetura](../docs/api/backend-architecture.md), [migração e reversão](../docs/usage/audit-migration.md) e [especificação](../docs/especificacao-plataforma-v2.md).

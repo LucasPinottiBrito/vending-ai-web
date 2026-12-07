@@ -3,7 +3,7 @@ function normalizeSale(row) {
 
   return {
     id: Number(row.id),
-    user_id: Number(row.user_id),
+    user_id: row.user_id == null ? null : Number(row.user_id),
     machine_id: Number(row.machine_id),
     status: row.status,
     payment_method: row.payment_method,

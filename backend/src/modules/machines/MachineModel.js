@@ -13,8 +13,9 @@ function normalizeMachine(row) {
   if (!row) return null;
 
   const isActive = Boolean(row.is_active);
-  const status = row.status || "OFFLINE";
   const heartbeatFresh = isHeartbeatFresh(row.last_seen_at);
+  const reportedStatus = row.status || "OFFLINE";
+  const status = reportedStatus === "ONLINE" && !heartbeatFresh ? "OFFLINE" : reportedStatus;
 
   return {
     id: Number(row.id),

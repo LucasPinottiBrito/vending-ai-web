@@ -8,4 +8,4 @@ MySQL é a persistência de negócio e auditoria. LogService normaliza registros
 
 O servidor garante o schema da auditoria antes de ouvir HTTP. Tarefas periódicas de heartbeat e retenção são executadas no mesmo processo, sem serviço adicional. Retenção é limitada a acesso HTTP do runtime; logs importados e eventos de negócio são preservados.
 
-Não há conexão MongoDB no servidor ou nos módulos de execução. As ferramentas opcionais em backend/scripts usam o driver de desenvolvimento e o Compose legado. Consulte [migração/reversão](../usage/audit-migration.md), [inventário](../etapa2/inventario.json) e [relatório](../etapa2/validacao.md).
+As ferramentas de recuperação em `backend/scripts` usam o driver MongoDB de desenvolvimento e uma instância separada. Os serviços da plataforma usam MySQL. Consulte [migração e reversão](../usage/audit-migration.md), [inventário](../etapa2/inventario.json) e [relatório](../etapa2/validacao.md).

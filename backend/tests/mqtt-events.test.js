@@ -22,7 +22,7 @@ function createFakeMqttClient() {
       calls.push({ topic, payload: JSON.parse(payload), options });
       callback(null);
     },
-    subscribe(topic, callback) {
+    subscribe(topic, _options, callback) {
       calls.push({ subscribe: topic });
       callback(null);
     },
@@ -302,7 +302,7 @@ describe("MQTT publish behavior", () => {
     jest.useFakeTimers().setSystemTime(publishedAt);
     try {
       const commandDAO = {
-        update: jest.fn().mockResolvedValue({
+        markPublished: jest.fn().mockResolvedValue({
           id: 13,
           sale_id: 23,
           machine_id: 33,
@@ -338,10 +338,7 @@ describe("MQTT publish behavior", () => {
       });
 
       expect(result).toMatchObject({ id: 13, status: "PUBLISHED" });
-      expect(commandDAO.update).toHaveBeenCalledWith(13, {
-        status: "PUBLISHED",
-        published_at: publishedAt,
-      });
+      expect(commandDAO.markPublished).toHaveBeenCalledWith(13, publishedAt);
       expect(logService.create).toHaveBeenCalledWith(
         expect.objectContaining({
           event_type: "UPDATE",

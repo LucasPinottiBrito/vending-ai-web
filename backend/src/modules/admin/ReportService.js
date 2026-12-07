@@ -77,7 +77,7 @@ class ReportService {
   normalizeSaleRow(row) {
     return {
       id: Number(row.id),
-      user_id: Number(row.user_id),
+      user_id: row.user_id == null ? null : Number(row.user_id),
       user_name: row.user_name,
       user_email: row.user_email,
       machine_id: Number(row.machine_id),

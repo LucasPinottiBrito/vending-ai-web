@@ -3,14 +3,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
-import { toast } from "sonner";
 
 import { ErrorAlert } from "@/components/feedback/ErrorAlert";
 import { LoadingState } from "@/components/feedback/LoadingState";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { apiRequest, getErrorMessage } from "@/lib/api";
-import { getStoredSession } from "@/lib/auth";
+import { apiRequest } from "@/lib/api";
 
 import { EmptyState } from "./EmptyState";
 import { MachineHeader } from "./MachineHeader";
@@ -55,7 +53,6 @@ export function CatalogClient({ slug }: { slug: string }) {
   const [data, setData] = useState<CatalogResponse | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [processingSlot, setProcessingSlot] = useState<number | null>(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -97,51 +94,8 @@ export function CatalogClient({ slug }: { slug: string }) {
     );
   }, [data?.items, query]);
 
-  async function checkout(item: CatalogItem) {
-    const session = getStoredSession();
-
-    if (!session) {
-      router.push(`/login?returnTo=${encodeURIComponent(`/m/${slug}`)}`);
-      return;
-    }
-
-    if (!data || item.available_for_sale <= 0) {
-      toast.error("Produto indisponivel para compra.");
-      return;
-    }
-
-    if (!data.machine.can_sell) {
-      toast.error("Maquina offline. Aguarde um novo heartbeat para comprar.");
-      return;
-    }
-
-    setProcessingSlot(item.slot_id);
-
-    try {
-      const response = await apiRequest<{
-        sale: { id: number };
-      }>("/api/sales/checkout", {
-        method: "POST",
-        body: {
-          machine_id: data.machine.id,
-          slot_id: item.slot_id,
-          product_id: item.product_id,
-        },
-        headers: {
-          "Idempotency-Key":
-            typeof crypto !== "undefined" && "randomUUID" in crypto
-              ? crypto.randomUUID()
-              : `checkout-${item.slot_id}-${Date.now()}`,
-        },
-      });
-
-      toast.success("Compra autorizada");
-      router.push(`/purchase/${response.data.sale.id}`);
-    } catch (caught) {
-      toast.error(getErrorMessage(caught));
-    } finally {
-      setProcessingSlot(null);
-    }
+  function checkout(item: CatalogItem) {
+    router.push(`/m/${slug}/checkout/${item.slot_id}`);
   }
 
   if (isLoading) {
@@ -184,7 +138,7 @@ export function CatalogClient({ slug }: { slug: string }) {
         <ProductGrid
           items={filteredItems}
           slug={slug}
-          processingSlot={processingSlot}
+          processingSlot={null}
           canSell={data.machine.can_sell}
           onCheckout={checkout}
         />

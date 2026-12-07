@@ -28,6 +28,7 @@ import {
 } from "@/components/ui/table";
 import { apiRequest } from "@/lib/api";
 import { formatCurrency, formatDateTime } from "@/lib/formatters";
+import { StripePaymentsAdmin } from "./StripePaymentsAdmin";
 
 type AdminPayment = {
   id: number;
@@ -99,8 +100,10 @@ export function PaymentsAdmin() {
     <AdminShell>
       <PageHeader
         title="Pagamentos"
-        description="Acompanhe recargas mock, valores e status de confirmacao."
+        description="Acompanhe recargas e pagamentos de teste."
       />
+
+      <StripePaymentsAdmin />
 
       <Card>
         <CardHeader>

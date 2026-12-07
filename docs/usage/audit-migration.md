@@ -1,6 +1,6 @@
 # Auditoria MySQL: migração e reversão
 
-O runtime atual usa três serviços. MongoDB está desligado e seu volume original permanece preservado. O arquivo docker-compose.legacy.yml é opcional e contém o banco legado e um contêiner temporário de ferramentas; incluí-lo não faz a API nova voltar a gravar em MongoDB.
+A aplicação usa MySQL para auditoria. Os scripts de recuperação acessam uma instância MongoDB separada quando for necessário importar um backup ou voltar a uma versão anterior.
 
 ## Formato e retenção
 
@@ -14,34 +14,32 @@ AUDIT_RETENTION_DAYS=90 torna elegíveis apenas REQUEST_ACCESS de origem runtime
 
 Antes de importar dados existentes: criar backup, comprovar restauração e parar o backend legado para congelar suas gravações. O teste de contagem detecta crescimento da coleção e recusa finalizar uma troca não verificada.
 
-Na pasta web-platform:
+Restaure o backup em uma instância MongoDB separada. Na pasta `web-platform/backend`, instale as dependências de desenvolvimento com `npm ci --include=dev`. Configure `MONGO_URI` com o banco de origem que contém a coleção `logs` e as variáveis `MYSQL_*` com o destino correto. Para acessar o MySQL local do Compose pela máquina hospedeira, use `MYSQL_HOST=127.0.0.1`.
 
 ~~~bash
-docker compose -f docker-compose.yml -f docker-compose.legacy.yml up -d mongodb
-docker compose -f docker-compose.yml -f docker-compose.legacy.yml run --rm --no-deps audit-tools
+node scripts/migrate-audit.cjs
 ~~~
 
-O primeiro comando é necessário somente para o banco legado. A ferramenta padrão executa backend/scripts/migrate-audit.cjs. Ela insere registros ausentes, confere cada conteúdo e contagens, e não sobrescreve conflitos. Repetir a execução verifica o que já foi importado sem duplicar. Falhas deixam um estado retomável; não reativar a API antiga e a nova simultaneamente como autoridades de escrita.
+A ferramenta insere registros ausentes, confere cada conteúdo e as contagens e preserva registros que já existem. Repetir a execução verifica a importação sem duplicar. Falhas deixam um estado retomável. Mantenha as escritas da API antiga paradas durante a migração.
 
 O targetCount do relatório conta registros da coleção de origem reconhecidos no destino, incluindo UUIDs de runtime que tenham sido copiados para Mongo em uma reversão anterior. Outros logs nativos MySQL podem existir além desse total. A ferramenta reconhece um UUID copiado somente quando seu payload completo coincide e não muda sua origem para mongodb.
 
-Depois da verificação, desligar o legado e usar somente a configuração principal:
+Depois da verificação, encerre a instância separada do MongoDB. Na pasta `web-platform`, inicie a plataforma:
 
 ~~~bash
-docker compose -f docker-compose.yml -f docker-compose.legacy.yml stop mongodb
 docker compose up --build -d --wait
 ~~~
 
-Não usar --remove-orphans ou down -v para limpar a migração. O contêiner legado pode aparecer parado junto do projeto; isso não representa uma dependência ativa.
+Preserve os volumes e os backups durante a migração.
 
 ## Reverter preservando registros novos
 
 1. Parar o backend novo e criar novos dumps do estado atual. Não substituir o MySQL atual pelo snapshot antigo: ele contém saldos, estoque e pedidos posteriores.
-2. Iniciar somente o MongoDB legado com o comando acima, usando seu volume preservado.
-3. Copiar e verificar a auditoria nova antes de iniciar a API antiga:
+2. Preparar uma instância MongoDB separada com os dados restaurados. Aponte `MONGO_URI` para essa instância e as variáveis `MYSQL_*` para a origem MySQL.
+3. Na pasta `web-platform/backend`, copiar e verificar a auditoria nova antes de iniciar a API antiga:
 
 ~~~bash
-docker compose -f docker-compose.yml -f docker-compose.legacy.yml run --rm --no-deps audit-tools scripts/sync-audit-to-mongo.cjs
+node scripts/sync-audit-to-mongo.cjs
 ~~~
 
 Essa ferramenta usa inserção idempotente, nunca substitui documentos divergentes e verifica o BSON de cada registro. Documentos importados recuperam o BSON original; logs nativos MySQL são recuperados com ID e timestamp compatíveis com a leitura antiga. Escritas devem permanecer paradas durante a cópia.

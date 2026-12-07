@@ -145,6 +145,15 @@ class DispenseCommandDAO {
     return this.findById(id, connection);
   }
 
+  async markPublished(id, publishedAt) {
+    // A machine event can complete the command before the broker acknowledges the publish.
+    await mysql.query(
+      "UPDATE dispense_commands SET status = 'PUBLISHED', published_at = ? WHERE id = ? AND status = 'PENDING'",
+      [publishedAt, id],
+    );
+    return this.findById(id);
+  }
+
   async delete() {
     throw new Error("Dispense commands cannot be deleted");
   }

@@ -133,7 +133,7 @@ Logout chama `POST /api/auth/logout` quando existe token local e sempre limpa a 
 8. Acesse `/admin` com usuario ADMIN e navegue entre gerenciamento, JSON, XML, PDF e indicadores.
 
 Mais detalhes: `../docs/usage/frontend.md`.
-Polimento de produto: `../docs/usage/frontend-polishing.md`.
+Sistema visual e navegação por perfil: [validação da etapa 3](../docs/etapa3/validacao.md).
 Fluxo de autenticacao: `../docs/usage/auth-frontend.md`.
 Fluxo do catalogo (QR Code): `../docs/usage/catalog-flow.md`.
 Fluxo da carteira (Recarga): `../docs/usage/wallet-flow.md`.

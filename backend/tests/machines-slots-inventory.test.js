@@ -391,7 +391,7 @@ describe("machines, slots and inventory routes", () => {
     expect(response.body.data.machine).toMatchObject({
       id: machine.id,
       slug: machine.slug,
-      status: "ONLINE",
+      status: "OFFLINE",
       can_sell: false,
       heartbeat_fresh: false,
     });

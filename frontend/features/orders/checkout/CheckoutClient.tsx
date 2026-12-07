@@ -22,6 +22,7 @@ import { apiRequest, getErrorMessage } from "@/lib/api";
 import { getStoredSession } from "@/lib/auth";
 import { formatCurrency } from "@/lib/formatters";
 import { CheckoutSummary } from "./CheckoutSummary";
+import { StripeCheckoutButton } from "./StripeCheckoutButton";
 
 export function CheckoutClient({
   slug,
@@ -37,21 +38,27 @@ export function CheckoutClient({
   const [error, setError] = useState<unknown>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [stripeMachine, setStripeMachine] = useState<number | null>(null);
 
   useEffect(() => {
     async function load() {
       try {
-        const [catalogRes, balanceRes] = await Promise.all([
+        const session = getStoredSession();
+        const [catalogRes, balanceRes, stripeRes] = await Promise.all([
           apiRequest<{ machine: CatalogMachine; items: CatalogItem[] }>(
             `/api/machines/slug/${slug}/catalog`,
             { token: null },
           ),
-          apiRequest<{ wallet: { balance_cents: number } }>(
-            "/api/wallet/balance",
+          session ? apiRequest<{ wallet: { balance_cents: number } }>(
+            "/api/wallet/balance", { token: session.token },
+          ).catch(() => null) : null,
+          apiRequest<{ enabled: boolean; machine_id: number | null }>(
+            "/api/checkout/stripe", { token: null },
           ).catch(() => null),
         ]);
 
         setMachine(catalogRes.data.machine);
+        setStripeMachine(stripeRes?.data.enabled ? stripeRes.data.machine_id : null);
         setItem(
           catalogRes.data.items.find(
             (candidate) => Number(candidate.slot_id) === Number(slotId),
@@ -173,6 +180,15 @@ export function CheckoutClient({
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
+          {stripeMachine === machine.id && (
+            <StripeCheckoutButton
+              key={`${machine.id}:${item.slot_id}:${item.product_id}`}
+              machineId={machine.id}
+              slotId={item.slot_id}
+              productId={item.product_id}
+              available={item.available_for_sale > 0 && isMachineOnline}
+            />
+          )}
           {!hasBalance ? (
             <Alert variant="destructive">
               <AlertCircle className="h-4 w-4" />
@@ -210,7 +226,7 @@ export function CheckoutClient({
               !isMachineOnline
             }
           >
-            {isSubmitting ? "Autorizando..." : "Confirmar e comprar"}
+            {isSubmitting ? "Autorizando..." : stripeMachine === machine.id ? "Pagar com carteira" : "Confirmar e comprar"}
           </Button>
 
           <p className="text-center text-xs text-muted-foreground">

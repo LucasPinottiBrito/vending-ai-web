@@ -39,8 +39,9 @@ class MqttService {
     this.started = true;
     client.on("connect", () => {
       console.info("[mqtt] connected");
-      client.subscribe("vending/+/events", () => {});
-      client.subscribe("vending/+/status", () => {});
+      client.subscribe(["vending/+/events", "vending/+/status"], { qos: 1 }, (error) => {
+        if (error) console.error("[mqtt] subscription failed", error.message);
+      });
     });
 
     client.on("error", (error) => {
@@ -68,6 +69,10 @@ class MqttService {
     });
 
     return true;
+  }
+
+  isConnected() {
+    return this.getClient()?.connected === true;
   }
 
   async publish(topic, payload) {
